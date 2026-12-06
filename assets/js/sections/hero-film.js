@@ -13,13 +13,21 @@
 
     var moinsAnime = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var economie = navigator.connection && navigator.connection.saveData;
-    // Téléphone en portrait : image verticale en CSS à la place du film 16:9 (28/11/2026)
-    var vertical = window.matchMedia('(orientation: portrait) and (max-width: 600px)').matches;
-    if (moinsAnime || economie || vertical) {
+    if (moinsAnime || economie) {
         film.removeAttribute('autoplay');
         film.preload = 'none';
         film.pause();
         return;
+    }
+
+    // Téléphone en portrait : boucle verticale du Studio à la place du film 16:9 (06/12/2026).
+    // L'image verticale en CSS reste dessous en attendant la première image.
+    var vertical = window.matchMedia('(orientation: portrait) and (max-width: 600px)').matches;
+    if (vertical) {
+        var sources = film.querySelectorAll('source');
+        for (var i = 0; i < sources.length; i++) sources[i].remove();
+        film.src = film.getAttribute('data-portrait');
+        film.load();
     }
 
     var visible = true;

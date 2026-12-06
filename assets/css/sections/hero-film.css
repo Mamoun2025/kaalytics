@@ -1,7 +1,7 @@
 /**
  * Hero : boucle vidéo de fond (26/11/2026)
- * Film émeraude du Studio, v4 du 27/11/2026 : une génération Kling 4.0 en 1080p natif, 24 i/s, même image au début
- * et à la fin (boucle sans raccord). Fichiers en cache immuable 1 an : changer de nom à chaque nouvelle version.
+ * Film émeraude du Studio, v5 du 06/12/2026 : récit de 23 s (blocs isolés, branchement, film v4, pic, retour au calme),
+ * Kling 4.0 à images clés, 60 i/s. Téléphone en portrait : boucle verticale dédiée (data-portrait, hero-film.js). Fichiers en cache immuable 1 an : changer de nom à chaque nouvelle version.
  * Ordinateur : 1920 px en AV1 ou H.264 ; écrans jusqu'à 1100 px : 1280 px. En portrait, le film entier passe en bandeau
  * au-dessus du texte. Image fixe en attendant le film, et à sa place si l'utilisateur réduit les animations ou économise
  * ses données (hero-film.js).
@@ -12,7 +12,7 @@
     inset: 0;
     z-index: 0;
     overflow: hidden;
-    background: #040a08 url("/assets/hero-film/hero-kaalytics-v4-1920.jpg") center / cover no-repeat;
+    background: #040a08 url("/assets/hero-film/hero-kaalytics-v5-1920.jpg") center / cover no-repeat;
 }
 
 .hero__film-video {
@@ -91,8 +91,8 @@
     }
 }
 
-/* Téléphone en portrait (28/11/2026) : image verticale du Studio (hv8-02 diagonale) en plein écran derrière le titre,
-   lente dérive en attendant la vidéo verticale. Le film 16:9 n'est pas chargé (hero-film.js). */
+/* Téléphone en portrait : boucle verticale v5 (06/12/2026) en plein écran derrière le titre ; l'image hv8-02 en lente
+   dérive reste dessous en attente et à la place de la vidéo si les animations sont réduites (hero-film.js). */
 @media (orientation: portrait) and (max-width: 600px) {
     .hero:has(.hero__film) {
         align-items: center;
@@ -118,11 +118,13 @@
         animation-play-state: paused;
     }
 
+    /* Boucle verticale v5 (06/12/2026) par-dessus l'image, en fondu dès la première image */
     .hero__film-video {
-        display: none;
+        z-index: 1;
     }
 
     .hero__film-voile {
+        z-index: 2;
         background:
             radial-gradient(ellipse 70% 30% at 50% 50%, rgba(4, 10, 8, 0.55) 0%, rgba(4, 10, 8, 0) 100%),
             linear-gradient(180deg, rgba(4, 10, 8, 0.7) 0%, rgba(4, 10, 8, 0) 14%, rgba(4, 10, 8, 0) 80%, var(--bg-void, #040a08) 100%);
