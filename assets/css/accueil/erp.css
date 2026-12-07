@@ -3,6 +3,8 @@
  * Trois colonnes sur ordinateur, deux sur demi-écran tablette, une sur téléphone.
  * Aucune bande colorée sur le bord des cartes : la famille Microsoft se distingue par un fond et un filet plus clairs.
  */
+.accueil .scene--erp { --intensite: 0.5; }
+.accueil .scene--erp img { object-position: 50% 70%; }
 .accueil .erp { position: relative; padding-block: clamp(64px, 10vh, 120px); }
 .accueil .erp .tete { margin-bottom: 40px; max-width: 44rem; }
 .accueil .erp__familles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }

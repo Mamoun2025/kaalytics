@@ -1,62 +1,56 @@
-/* Accueil · Architecture : systèmes en place → connecteurs → plateforme → équipes (demande de Mamoun, 28/11/2026).
-   Esprit du schéma Mercure et de la diapositive Transwin « La plateforme ». Libellés en HTML, nœuds en briques.
-   Impulsions de données : transform seulement, en pause hors de l'écran (classe .est-actif posée par accueil.js). */
+/* Accueil · Architecture : systèmes en place → plateforme Kaalytics (modules + AI Engine) → équipes.
+   Schéma des modules en flux, esprit des diapositives Transwin « au centre du suivi connecté » (Mamoun, 07/12/2026, variante B).
+   Libellés en HTML ; liaisons courbes tracées en SVG par schema-modules.js ; lueur animée seulement à l'écran (.est-actif). */
 .accueil .archi .tete { margin-bottom: 44px; }
-.accueil .archi__plan { position: relative; display: grid; grid-template-columns: 1fr 84px 0.8fr 84px 1.25fr 84px 1fr; align-items: stretch;
-    padding: clamp(18px, 3vw, 32px); border-radius: 22px; border: 1px solid var(--filet);
-    background: radial-gradient(70% 90% at 58% 50%, rgba(16, 185, 129, 0.1), transparent 70%), rgba(6, 15, 12, 0.72); }
-.accueil .archi__col { display: grid; align-content: center; gap: 10px; min-width: 0; }
-.accueil .archi__nom { margin: 0 0 4px; font: 600 0.8rem/1.3 var(--texte); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gris-doux); }
 
-/* Nœuds en briques : coins 8 px, tranche visible, comme les briques de modules */
-.accueil .archi__noeud { display: grid; gap: 2px; padding: 12px 14px; border-radius: 8px; background: linear-gradient(160deg, #10241f, #07120f);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(52, 211, 153, 0.22), 0 3px 0 #0a1d18, 0 4px 0 #020705; }
-.accueil .archi__noeud b { font: 600 0.98rem/1.25 var(--texte); color: var(--lumiere); }
-.accueil .archi__noeud small { font-size: 0.82rem; line-height: 1.3; color: var(--gris-doux); }
+.accueil .schema { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(64px, 7vw, 104px); align-items: center; }
+.accueil .schema__col { position: relative; z-index: 1; display: grid; gap: 10px; min-width: 0; }
+.accueil .schema__nom { margin: 0 0 4px; font: 600 0.74rem/1.2 var(--texte); letter-spacing: 0.14em; text-transform: uppercase; color: var(--emeraude-clair); }
+.accueil .schema__carte { min-width: 0; padding: 12px 14px; border-radius: 12px; background: rgba(4, 10, 8, 0.72); border: 1px solid var(--filet); }
+.accueil .schema__carte i, .accueil .schema__module i { display: block; margin-bottom: 5px; font: 500 0.64rem/1 var(--texte); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--emeraude-clair); }
+.accueil .schema__carte b, .accueil .schema__module b { display: block; font: 600 0.95rem/1.25 var(--titre); color: var(--lumiere); }
+.accueil .schema__carte small, .accueil .schema__module small { display: block; margin-top: 3px; font-size: 0.8rem; line-height: 1.35; color: var(--gris-doux); }
 
-/* Plateforme : bloc central allumé, socle sécurisé dessous */
-.accueil .archi__plateforme { padding: 16px; border-radius: 14px; gap: 10px;
-    background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), rgba(16, 185, 129, 0.04)), #07130f;
-    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.55), 0 0 40px -12px rgba(16, 185, 129, 0.7), 0 5px 0 #0b3a2c, 0 6px 0 #020705; }
-.accueil .archi__plateforme .archi__nom { color: var(--emeraude-clair); }
-.accueil .archi__ia { background: linear-gradient(180deg, #5eeaa8, #10b981); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #065f46, 0 4px 0 #03281d; }
-.accueil .archi__ia b, .accueil .archi__ia small { color: #03140f; }
-.accueil .archi__socle { margin-top: 4px; padding: 10px 14px; border-radius: 8px; border: 1px dashed rgba(52, 211, 153, 0.4); font-size: 0.84rem; color: var(--gris); text-align: center; }
+.accueil .schema__centre { position: relative; z-index: 1; min-width: 0; overflow: hidden; border-radius: 20px; border: 1px solid rgba(52, 211, 153, 0.55);
+    background: rgba(7, 18, 15, 0.94); box-shadow: 0 30px 80px -30px rgba(16, 185, 129, 0.45); }
+.accueil .schema__tete { padding: 18px 22px; background: linear-gradient(120deg, #10b981, #0b7a57 70%); color: #022016; }
+.accueil .schema__tete b { display: block; font: 700 1.5rem/1.1 var(--titre); letter-spacing: -0.01em; }
+.accueil .schema__tete span { font-size: 0.85rem; font-weight: 500; color: #03291c; }
+.accueil .schema__corps { display: grid; gap: 12px; padding: 18px; }
+.accueil .schema__modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.accueil .schema__module { min-width: 0; padding: 12px; border-radius: 12px; background: rgba(24, 76, 61, 0.35); border: 1px solid rgba(52, 211, 153, 0.22); }
+.accueil .schema__module a { color: inherit; text-decoration: none; }
+.accueil .schema__module:hover { border-color: rgba(52, 211, 153, 0.55); }
+.accueil .schema__moteur { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; padding: 12px 14px; border-radius: 12px;
+    border: 1px dashed rgba(52, 211, 153, 0.4); background: rgba(16, 185, 129, 0.07); font-size: 0.8rem; color: var(--gris); }
+.accueil .schema__moteur b { margin-right: 4px; font: 600 0.92rem/1.2 var(--titre); color: var(--emeraude-clair); }
+.accueil .schema__socle { margin: 0; padding-top: 4px; font-size: 0.78rem; color: var(--gris-doux); text-align: center; }
 
-/* Liaisons : pistes horizontales, une impulsion par piste */
-.accueil .archi__lien { display: grid; align-content: center; gap: 34px; padding-inline: 6px; }
-.accueil .archi__piste { position: relative; height: 3px; overflow: hidden; border-radius: 2px; background: rgba(52, 211, 153, 0.38); box-shadow: 0 0 6px rgba(16, 185, 129, 0.35); }
-.accueil .archi__piste i { position: absolute; inset: 0; background: radial-gradient(6px 6px at calc(100% - 6px) 50%, #a7f3d0, rgba(52, 211, 153, 0) 70%),
-    linear-gradient(90deg, rgba(52, 211, 153, 0), rgba(52, 211, 153, 0.75) 92%, rgba(52, 211, 153, 0) 100%) right / 36% 100% no-repeat;
-    transform: translateX(-100%); will-change: transform; animation: archi-flux 2.8s linear infinite paused; }
-.accueil .archi__piste--retour i { transform: scaleX(-1); animation-name: archi-retour; filter: none; opacity: 0.9;
-    background: radial-gradient(6px 6px at calc(100% - 6px) 50%, #ffffff, rgba(236, 253, 245, 0) 70%), linear-gradient(90deg, rgba(236, 253, 245, 0), rgba(236, 253, 245, 0.7) 92%, rgba(236, 253, 245, 0)) right / 36% 100% no-repeat; }
-.accueil .archi__piste:nth-child(2) i { animation-delay: -0.8s; }
-.accueil .archi.est-actif .archi__piste i { animation-play-state: running; }
-@keyframes archi-flux { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-@keyframes archi-retour { from { transform: scaleX(-1) translateX(-100%); } to { transform: scaleX(-1) translateX(100%); } }
+.accueil .schema__liens { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.accueil .schema__liens path { fill: none; stroke-width: 1.5; }
+.accueil .schema__liens .entree { stroke: rgba(52, 211, 153, 0.7); }
+.accueil .schema__liens .sortie { stroke: rgba(236, 253, 245, 0.45); }
+.accueil .schema__liens .flot { stroke: var(--emeraude-clair); stroke-width: 2; stroke-dasharray: 6 120; animation: schema-flot 3.2s linear infinite paused; }
+.accueil .archi.est-actif .schema__liens .flot { animation-play-state: running; }
+@keyframes schema-flot { to { stroke-dashoffset: -126; } }
 
-.accueil .archi__legende { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: 0.86rem; color: var(--gris); }
-.accueil .archi__legende span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--emeraude-clair); box-shadow: 0 0 8px var(--emeraude); }
-.accueil .archi__legende span + span::before { background: var(--lumiere); box-shadow: 0 0 8px rgba(236, 253, 245, 0.7); }
+.accueil .archi__legende { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 0.86rem; color: var(--gris); }
+.accueil .archi__legende span::before { content: ''; display: inline-block; width: 18px; height: 2px; margin-right: 8px; vertical-align: middle; border-radius: 2px; background: var(--emeraude-clair); }
+.accueil .archi__legende span + span::before { background: rgba(236, 253, 245, 0.6); }
 
-/* Tablette portrait et téléphone : colonnes empilées, pistes verticales */
 @media (max-width: 960px) {
-    .accueil .archi__plan { grid-template-columns: 1fr; }
-    .accueil .archi__col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .accueil .archi__col > .archi__nom, .accueil .archi__col > .archi__socle { grid-column: 1 / -1; }
-    .accueil .archi__lien { grid-auto-flow: column; justify-content: center; gap: 44px; height: 64px; padding: 6px 0; align-content: stretch; }
-    .accueil .archi__plateforme { grid-template-columns: 1fr; }
-    .accueil .archi__piste { width: 3px; height: 100%; }
-    .accueil .archi__piste i { background: radial-gradient(6px 6px at 50% calc(100% - 6px), #a7f3d0, rgba(52, 211, 153, 0) 70%), linear-gradient(180deg, rgba(52, 211, 153, 0), rgba(52, 211, 153, 0.75) 92%, rgba(52, 211, 153, 0)) bottom / 100% 40% no-repeat;
-        transform: translateY(-100%); animation-name: archi-flux-v; }
-    .accueil .archi__piste--retour i { transform: scaleY(-1); animation-name: archi-retour-v;
-        background: radial-gradient(6px 6px at 50% calc(100% - 6px), #ffffff, rgba(236, 253, 245, 0) 70%), linear-gradient(180deg, rgba(236, 253, 245, 0), rgba(236, 253, 245, 0.7) 92%, rgba(236, 253, 245, 0)) bottom / 100% 40% no-repeat; }
+    .accueil .schema { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .accueil .schema__col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .accueil .schema__col > .schema__nom { grid-column: 1 / -1; }
 }
-@keyframes archi-flux-v { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
-@keyframes archi-retour-v { from { transform: scaleY(-1) translateY(-100%); } to { transform: scaleY(-1) translateY(100%); } }
-@media (max-width: 420px) { .accueil .archi__noeud { padding: 10px 11px; } .accueil .archi__noeud b { font-size: 0.9rem; } .accueil .archi__noeud small { font-size: 0.76rem; } }
-@media (prefers-reduced-motion: reduce) { .accueil .archi__piste i { animation: none; transform: none; } }
+@media (max-width: 600px) {
+    .accueil .schema__modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .accueil .schema__tete b { font-size: 1.3rem; }
+    .accueil .schema__corps { padding: 14px; }
+    .accueil .schema__carte, .accueil .schema__module { padding: 10px 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .accueil .schema__liens .flot { animation: none; } }
+
 
 /* Habillage (Studio série 4, 28/11) : mur de briques reliées en fond, couches outils → socle → briques → équipes à côté du titre */
 .accueil .scene--archi { --intensite: 0.55; }

@@ -176,8 +176,8 @@
     <link rel="stylesheet" href="/assets/css/sections/hero-film.css?v=20261207">
     <link rel="stylesheet" href="/assets/css/sections/hero-accroche.css?v=1">
     <link rel="stylesheet" href="/assets/css/accueil/accueil.css?v=14">
-    <link rel="stylesheet" href="/assets/css/accueil/architecture.css?v=4">
-    <link rel="stylesheet" href="/assets/css/accueil/erp.css?v=1">
+    <link rel="stylesheet" href="/assets/css/accueil/architecture.css?v=5">
+    <link rel="stylesheet" href="/assets/css/accueil/erp.css?v=2">
     <link rel="stylesheet" href="/assets/css/components/cookie-consent.css">
     <link rel="stylesheet" href="/assets/css/components/exit-popup.css">
     <link rel="stylesheet" href="/assets/css/components/newsletter.css">
@@ -500,6 +500,7 @@
         </section>
 
         <section class="erp cadre" id="erp">
+            <div class="scene scene--erp" aria-hidden="true"><img src="/assets/images/accueil/fonds/erp-horizon.webp?v=1" alt="" width="1920" height="1086" loading="lazy" decoding="async"></div>
             <div class="tete">
                 <span class="etiquette">Compatibility</span>
                 <h2>Connected ERPs</h2>
@@ -549,16 +550,13 @@
             </div>
             <img class="archi__visuel" src="/assets/images/accueil/archi-plongee.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" data-apparition>
             </div>
-            <div class="archi__plan" data-apparition>
-                <div class="archi__col"><p class="archi__nom">Existing systems</p><div class="archi__noeud"><b>ERP</b><small>Dynamics 365, SAP, Oracle, Sage, Odoo and 30 more</small></div><div class="archi__noeud"><b>WhatsApp and e-mail</b></div><div class="archi__noeud"><b>Banks</b><small>Statements, reconciliation</small></div><div class="archi__noeud"><b>GPS and telematics</b><small>Positions, fuel</small></div></div>
-                <div class="archi__lien" aria-hidden="true"><span class="archi__piste"><i></i></span><span class="archi__piste archi__piste--retour"><i></i></span></div>
-                <div class="archi__col"><p class="archi__nom">Connectors</p><div class="archi__noeud"><b>Official APIs</b><small>Continuous reading</small></div><div class="archi__noeud"><b>Controlled writes</b><small>After approval</small></div></div>
-                <div class="archi__lien" aria-hidden="true"><span class="archi__piste"><i></i></span><span class="archi__piste archi__piste--retour"><i></i></span></div>
-                <div class="archi__col archi__plateforme"><p class="archi__nom">Kaalytics platform</p><div class="archi__noeud archi__ia"><b>AI agents</b><small>Reading, analysis, preparation</small></div><div class="archi__noeud"><b>Controls</b><small>Business rules, role-based rights</small></div><div class="archi__noeud"><b>Log</b><small>Every action traced</small></div><p class="archi__socle">Secure hosting · backup copy</p></div>
-                <div class="archi__lien" aria-hidden="true"><span class="archi__piste"><i></i></span><span class="archi__piste archi__piste--retour"><i></i></span></div>
-                <div class="archi__col"><p class="archi__nom">Teams</p><div class="archi__noeud"><b>Management</b><small>Dashboard</small></div><div class="archi__noeud"><b>Sales</b><small>App, WhatsApp</small></div><div class="archi__noeud"><b>Finance</b><small>Reminders, cash</small></div><div class="archi__noeud"><b>Field</b><small>Tablet, phone</small></div></div>
+            <div class="schema" data-apparition>
+                <svg class="schema__liens" aria-hidden="true" focusable="false"></svg>
+                <div class="schema__col schema__col--sources"><p class="schema__nom">Systems in place</p><div class="schema__carte"><i>ERP</i><b>Dynamics 365, SAP</b><small>Oracle, Sage, Odoo and 30 more</small></div><div class="schema__carte"><i>Office</i><b>Microsoft 365</b><small>Outlook, Teams, Excel</small></div><div class="schema__carte"><i>Messaging</i><b>WhatsApp and email</b><small>Requests, attachments</small></div><div class="schema__carte"><i>Finance</i><b>Banks</b><small>Statements, reconciliation</small></div><div class="schema__carte"><i>Field</i><b>GPS and telematics</b><small>Positions, fuel</small></div></div>
+                <div class="schema__centre"><div class="schema__tete"><b>Kaalytics platform</b><span>ERP Connect in, approved writes out</span></div><div class="schema__corps"><ul class="schema__modules"><li class="schema__module"><a href="/en/modules/sales-intelligence"><i>Sales</i><b>Sales Intelligence</b><small>Forecasts, follow-ups</small></a></li><li class="schema__module"><a href="/en/modules/marketing-automation"><i>Marketing</i><b>Marketing Automation</b><small>Campaigns, scoring</small></a></li><li class="schema__module"><a href="/en/modules/financial-operations"><i>Finance</i><b>Financial Operations</b><small>Collections, cash</small></a></li><li class="schema__module"><a href="/en/modules/supply-chain"><i>Logistics</i><b>Supply Chain</b><small>Stock, delivery rounds</small></a></li><li class="schema__module"><a href="/en/modules/fleetops"><i>Fleet</i><b>FleetOps</b><small>Maintenance, fuel</small></a></li><li class="schema__module"><a href="/en/modules/digital-platform"><i>Portals</i><b>Digital Platform</b><small>Customers, business teams</small></a></li></ul><p class="schema__moteur"><b>AI Engine</b><span>AI agents</span><span>Document reading</span><span>Alerts</span><span>Controls</span><span>Audit log</span></p><p class="schema__socle">Secure hosting · backup · role-based access</p></div></div>
+                <div class="schema__col schema__col--equipes"><p class="schema__nom">Teams</p><div class="schema__carte"><b>Management</b><small>Dashboards</small></div><div class="schema__carte"><b>Sales</b><small>App, WhatsApp</small></div><div class="schema__carte"><b>Finance</b><small>Follow-ups, cash</small></div><div class="schema__carte"><b>Logistics and fleet</b><small>Stock, maintenance</small></div><div class="schema__carte"><b>Field</b><small>Tablet, phone</small></div></div>
             </div>
-            <p class="archi__legende"><span>Real-time reading</span><span>Approved write</span></p>
+            <p class="archi__legende"><span>Real-time reading</span><span>Delivery to teams</span></p>
         </section>
 
         <section class="bloc cadre" id="demarche">
@@ -767,6 +765,7 @@
 
     <!-- Modules IA Hub -->
     <script defer src="/assets/js/accueil/accueil.js?v=5"></script>
+    <script defer src="/assets/js/accueil/schema-modules.js?v=1"></script>
     <script defer src="/assets/js/sections/hero-film.js?v=20261207"></script>
 </body>
 </html>
