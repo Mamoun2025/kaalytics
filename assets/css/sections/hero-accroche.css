@@ -1,0 +1,20 @@
+/**
+ * Hero de l'accueil : surtitre « Infrastructure et architecture IA » au-dessus du titre (07/12/2026).
+ * Positionnement voulu par Mamoun : l'IA comme infrastructure de toute l'entreprise.
+ */
+.hero .hero__surtitre {
+    display: inline-block;
+    margin: 0 0 1.1rem;
+    padding: 0.5em 1.1em;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    background: rgba(4, 10, 8, 0.72);
+    font: 600 clamp(0.74rem, 1.4vw, 0.9rem)/1.4 'Inter', system-ui, sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #34d399;
+}
+
+@media (max-width: 600px) {
+    .hero .hero__surtitre { letter-spacing: 0.12em; }
+}
