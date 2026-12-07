@@ -58,8 +58,10 @@
 }
 
 /* Écran en portrait (téléphone, tablette) : le film entier en bandeau sous la barre de navigation, le texte dessous.
-   Rempli en hauteur, le film ne montrait plus que son centre vide (27/11/2026). */
-@media (orientation: portrait) and (max-width: 1100px) {
+   Rempli en hauteur, le film ne montrait plus que son centre vide (27/11/2026).
+   Seulement pour un écran nettement plus haut que large (4/5) : en demi-écran presque carré, le bandeau repoussait le
+   bouton au bas de l'écran (capture de Mamoun, 07/12/2026) ; ces écrans gardent le film plein cadre de l'ordinateur. */
+@media (max-aspect-ratio: 4/5) and (max-width: 1100px) {
     .hero:has(.hero__film) {
         align-items: flex-start;
         min-height: 0;

@@ -65,7 +65,10 @@ body > .breadcrumbs { padding-top: 92px; padding-inline: max(20px, env(safe-area
 @media (orientation: portrait) and (max-width: 1100px) {
     /* En-têtes illustrés : la hauteur minimale prévue pour l'ordinateur laissait un grand vide au-dessus du titre */
     body :has(> .visuel-page) { min-height: 0 !important; padding-bottom: 64px !important; }
-    /* Accueil : l'indicateur de défilement se tassait sous le bouton */
+}
+/* Accueil, écran nettement plus haut que large : l'indicateur de défilement se tassait sous le bouton.
+   Écran presque carré (tablette en demi-écran, 07/12/2026) : mise en page ordinateur, indicateur gardé. */
+@media (max-aspect-ratio: 4/5) and (max-width: 1100px) {
     .hero .hero__scroll-indicator { display: none; }
 }
 
