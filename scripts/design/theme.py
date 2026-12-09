@@ -25,7 +25,7 @@ BRANCHEMENT = (
     '&family=Unbounded:wght@400;500;600&display=swap">\n'
     '    <link rel="stylesheet" href="/assets/css/theme/theme.css?v=6">\n'
     '    <link rel="stylesheet" href="/assets/css/theme/composants.css?v=2">\n'
-    '    <link rel="stylesheet" href="/assets/css/theme/visuels.css?v=9">\n'
+    '    <link rel="stylesheet" href="/assets/css/theme/visuels.css?v=10">\n'
     '    <link rel="stylesheet" href="/assets/css/theme/boutons.css?v=10">\n'
     '    <link rel="stylesheet" href="/assets/css/theme/navigation.css?v=11">\n'
     '    <link rel="stylesheet" href="/assets/css/theme/navigation-panneau.css?v=3">\n'

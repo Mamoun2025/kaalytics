@@ -63,7 +63,9 @@ def visuel_de(page: str) -> str | None:
 
 
 TAILLES = (1280, 1920)
-VERSION = "hd2"  # /assets est en cache un an (vercel.json) : à changer à chaque réexport
+VERSION = "hd3"  # /assets est en cache un an (vercel.json) : à changer à chaque réexport
+UHD = Path.home() / "VI.Studio/projets/20261209-hd-kaalytics/uhd/visuels"
+GRAND = 3840  # tiré de la version x2 du Studio (Ultra HD), pour les grands écrans et les écrans fins
 _DIMENSIONS: dict[str, tuple[int, int]] = {}
 
 
@@ -80,10 +82,11 @@ def dimensions(cle: str) -> tuple[int, int]:
 def bloc(cle: str) -> str:
     largeur, hauteur = dimensions(cle)
     jeu = ", ".join([f"/{DOSSIER}/{cle}-{t}.webp?v={VERSION} {t}w" for t in TAILLES if t < largeur]
-                    + [f"/{DOSSIER}/{cle}.webp?v={VERSION} {largeur}w"])
-    # Téléphone : l'en-tête est plus haut que large, l'image couvre par la hauteur (2 à 4 largeurs d'écran)
+                    + [f"/{DOSSIER}/{cle}.webp?v={VERSION} {largeur}w"]
+                    + ([f"/{DOSSIER}/{cle}-{GRAND}.webp?v={VERSION} {GRAND}w"] if (RACINE / DOSSIER / f"{cle}-{GRAND}.webp").exists() else []))
+    # Téléphone : l'en-tête (borné à 820 px) est plus haut que large, l'image couvre par la hauteur
     return (f'<div class="visuel-page" aria-hidden="true"><img src="/{DOSSIER}/{cle}.webp?v={VERSION}" srcset="{jeu}" '
-            f'sizes="(max-width: 700px) 250vw, 100vw" alt="" width="{largeur}" height="{hauteur}" '
+            f'sizes="(max-width: 700px) 180vw, 100vw" alt="" width="{largeur}" height="{hauteur}" '
             'fetchpriority="high" decoding="async"></div>')
 
 
@@ -116,6 +119,8 @@ def exporter(sources: Path) -> int:
         for taille in TAILLES:
             if taille < largeur_de(source):
                 webp(source, cible / f"{cle}-{taille}.webp", taille)
+        if (UHD / f"{cle}-kaalytics.png").exists():
+            webp(UHD / f"{cle}-kaalytics.png", cible / f"{cle}-{GRAND}.webp", GRAND)
         nombre += 1
     return nombre
 

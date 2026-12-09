@@ -3,7 +3,9 @@
 Usage : python3 -m scripts.design.fonds_hd [--sources DIR]
 - Sources : originaux du Studio (2688 px) étalonnés comme le site, gardés dans ~/VI.Studio/projets/20261209-hd-kaalytics/
   sources/fonds/<nom>.png. Exportés par webp_hd.py (qualité 94, sharp_yuv) dans assets/images/accueil/fonds/<nom>.webp.
-- Les sections font jusqu'à 2400 px de haut : l'image les couvre par la hauteur, d'où une seule taille, la plus grande.
+- Ultra HD : si ~/VI.Studio/projets/20261209-hd-kaalytics/uhd/fonds/<nom>.png existe (x2 par IA, Studio), une version
+  3840 px en est tirée (<nom>-3840.webp) pour les grands écrans et les écrans fins ; les téléphones gardent la pleine
+  définition de la source. Les sections font jusqu'à 2400 px de haut : l'image les couvre par la hauteur (sizes 160vw).
 - Met à jour l'accueil FR et EN (adresse versionnée, largeur et hauteur réelles) et la nappe des pages intérieures.
 """
 from __future__ import annotations
@@ -17,7 +19,9 @@ from scripts.design.webp_hd import exporter
 
 DOSSIER = RACINE / "assets/images/accueil/fonds"
 SOURCES = Path.home() / "VI.Studio/projets/20261209-hd-kaalytics/sources/fonds"
-VERSION = "hd1"  # /assets est en cache un an : à changer à chaque réexport
+UHD = SOURCES.parent.parent / "uhd/fonds"
+GRAND = 3840
+VERSION = "hd2"  # /assets est en cache un an : à changer à chaque réexport
 PAGES = ["index.html", "en/index.html"]
 FEUILLES = ["assets/css/theme/visuels.css"]
 
@@ -29,11 +33,19 @@ def dimensions(nom: str) -> tuple[int, int]:
         return image.size
 
 
+def balise(nom: str) -> str:
+    largeur, hauteur = dimensions(nom)
+    base = f"/assets/images/accueil/fonds/{nom}"
+    jeu = f"{base}.webp?v={VERSION} {largeur}w"
+    if (DOSSIER / f"{nom}-{GRAND}.webp").exists():
+        jeu += f", {base}-{GRAND}.webp?v={VERSION} {GRAND}w"
+    return (f'<img src="{base}.webp?v={VERSION}" srcset="{jeu}" sizes="(max-width: 700px) 180vw, 160vw" alt="" '
+            f'width="{largeur}" height="{hauteur}" loading="lazy" decoding="async">')
+
+
 def brancher(texte: str, noms: list[str]) -> str:
     for nom in noms:
-        largeur, hauteur = dimensions(nom)
-        motif = re.compile(rf'(/assets/images/accueil/fonds/{nom}\.webp)(?:\?v=[\w.]+)?("[^>]*?width=")\d+(" height=")\d+')
-        texte = motif.sub(rf'\1?v={VERSION}\g<2>{largeur}\g<3>{hauteur}', texte)
+        texte = re.sub(rf'<img src="/assets/images/accueil/fonds/{nom}\.webp[^>]*>', lambda _m, n=nom: balise(n), texte)
         texte = re.sub(rf"(/assets/images/accueil/fonds/{nom}\.webp)(?:\?v=[\w.]+)?(['\)])", rf"\1?v={VERSION}\2", texte)
     return texte
 
@@ -45,6 +57,8 @@ def main() -> None:
     noms = sorted(p.stem for p in options.sources.glob("*.png"))
     for nom in noms:
         exporter(options.sources / f"{nom}.png", DOSSIER / f"{nom}.webp")
+        if (UHD / f"{nom}.png").exists():
+            exporter(UHD / f"{nom}.png", DOSSIER / f"{nom}-{GRAND}.webp", GRAND)
     for chemin in PAGES + FEUILLES:
         fichier = RACINE / chemin
         avant = fichier.read_text(encoding="utf-8")
