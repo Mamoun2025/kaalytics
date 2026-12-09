@@ -220,7 +220,7 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/main.css?v=20260818c">
-    <link rel="stylesheet" href="/assets/css/sections/hero-film.css?v=20261207">
+    <link rel="stylesheet" href="/assets/css/sections/hero-film.css?v=20261209">
     <link rel="stylesheet" href="/assets/css/sections/hero-accroche.css?v=1">
     <link rel="stylesheet" href="/assets/css/accueil/accueil.css?v=15">
     <link rel="stylesheet" href="/assets/css/accueil/architecture.css?v=5">
@@ -463,9 +463,10 @@
     <section class="hero">
         <!-- Boucle vidéo de fond (Studio, 26/11/2026) : film entier en bandeau sur les écrans en portrait -->
         <div class="hero__film" aria-hidden="true">
-            <video class="hero__film-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture data-portrait="/assets/hero-film/hero-kaalytics-v5-portrait.mp4">
+            <video class="hero__film-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture data-portrait="/assets/hero-film/hero-kaalytics-v5-portrait.mp4" data-portrait-av1="/assets/hero-film/hero-kaalytics-v5-portrait-1440-av1.mp4">
                 <source media="(max-width: 600px)" src="/assets/hero-film/hero-kaalytics-v5-854.mp4" type="video/mp4">
-                <source media="(max-width: 1100px)" src="/assets/hero-film/hero-kaalytics-v5-1280.mp4" type="video/mp4">
+                <source media="(max-width: 1100px) and (max-resolution: 1.4dppx)" src="/assets/hero-film/hero-kaalytics-v5-1280.mp4" type="video/mp4">
+                <source media="(min-width: 2200px), (min-width: 1800px) and (min-resolution: 1.2dppx), (min-width: 1450px) and (min-resolution: 1.5dppx), (min-width: 1100px) and (min-resolution: 2dppx)" src="/assets/hero-film/hero-kaalytics-v5-3840-av1.mp4" type='video/mp4; codecs="av01.0.13M.10"'>
                 <source src="/assets/hero-film/hero-kaalytics-v5-1920-av1.mp4" type='video/mp4; codecs="av01.0.09M.10"'>
                 <source src="/assets/hero-film/hero-kaalytics-v5-1920.mp4" type="video/mp4">
             </video>
@@ -816,6 +817,6 @@
     <!-- Modules IA Hub -->
     <script defer src="/assets/js/accueil/accueil.js?v=5"></script>
     <script defer src="/assets/js/accueil/schema-modules.js?v=1"></script>
-    <script defer src="/assets/js/sections/hero-film.js?v=20261207"></script>
+    <script defer src="/assets/js/sections/hero-film.js?v=20261209"></script>
 </body>
 </html>

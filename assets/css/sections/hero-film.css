@@ -111,7 +111,7 @@
         content: "";
         position: absolute;
         inset: -4%;
-        background: url("/assets/hero-film/hero-vertical-02-720.webp") center / cover no-repeat;
+        background: url("/assets/hero-film/hero-vertical-02-1440.webp") center / cover no-repeat;
         animation: hero-derive 26s ease-in-out infinite alternate;
         will-change: transform;
     }

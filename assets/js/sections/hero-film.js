@@ -22,11 +22,14 @@
 
     // Téléphone en portrait : boucle verticale du Studio à la place du film 16:9 (06/12/2026).
     // L'image verticale en CSS reste dessous en attendant la première image.
+    // Ultra HD (09/12/2026) : version 1440 x 2560 en AV1 (2,5 Mo) si le téléphone sait la lire, sinon la 720 actuelle.
     var vertical = window.matchMedia('(orientation: portrait) and (max-width: 600px)').matches;
     if (vertical) {
         var sources = film.querySelectorAll('source');
         for (var i = 0; i < sources.length; i++) sources[i].remove();
-        film.src = film.getAttribute('data-portrait');
+        var av1 = film.getAttribute('data-portrait-av1');
+        var litAv1 = av1 && film.canPlayType('video/mp4; codecs="av01.0.12M.10"');
+        film.src = litAv1 ? av1 : film.getAttribute('data-portrait');
         film.load();
     }
 
