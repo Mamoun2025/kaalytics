@@ -232,7 +232,7 @@
         // Retour au desktop avec le panneau ouvert : il resterait affiche
         // par-dessus une navigation redevenue visible.
         window.addEventListener('resize', () => {
-            if (ouvert && window.innerWidth > 1024) fermer();
+            if (ouvert && window.innerWidth > 767) fermer();
         });
     }
 
@@ -268,47 +268,14 @@
         const navbar = container.querySelector('.navbar');
         const mobileToggle = container.querySelector('.navbar__mobile-toggle');
         const mobileMenu = container.querySelector('.navbar__mobile-menu');
-        const dropdowns = container.querySelectorAll('.navbar__dropdown');
 
         // Mobile menu
         if (mobileToggle && mobileMenu) {
             initMobileMenu({ navbar, mobileToggle, mobileMenu });
         }
 
-        // Dropdown hover (desktop)
-        dropdowns.forEach(dropdown => {
-            const menu = dropdown.querySelector('.navbar__dropdown-menu');
-            if (!menu) return;
-
-            dropdown.addEventListener('mouseenter', () => {
-                menu.classList.add('active');
-            });
-
-            dropdown.addEventListener('mouseleave', () => {
-                menu.classList.remove('active');
-            });
-        });
-
-        // Scroll behavior (navbar solid on scroll)
-        let lastScroll = 0;
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.scrollY;
-
-            if (currentScroll > 50) {
-                navbar.classList.add('navbar--scrolled');
-            } else {
-                navbar.classList.remove('navbar--scrolled');
-            }
-
-            // Hide/show on scroll direction
-            if (currentScroll > lastScroll && currentScroll > 200) {
-                navbar.classList.add('navbar--hidden');
-            } else {
-                navbar.classList.remove('navbar--hidden');
-            }
-
-            lastScroll = currentScroll;
-        }, { passive: true });
+        // Menus déroulants : assets/js/theme/menus-barre.js (souris, doigt, clavier).
+        // Défilement : assets/js/theme/navigation.js (seul maître de l'état de la barre).
     }
 
     /**
@@ -317,17 +284,17 @@
      * la page equivalente dans l'autre langue.
      */
     function initLangSwitcher(container) {
-        // Switcher pilule FR/EN piloté par l'URL (path-based). Pointe vers l'URL équivalente.
-        const lang = container.querySelector('.navbar__lang');
-        if (!lang) return;
+        // Liens de langue (barre et panneau) : chacun pointe vers la même page dans sa langue (path-based).
         const p = window.location.pathname;
         const isEN = (p === '/en' || p.startsWith('/en/'));
-        const frPath = isEN ? (p.replace(/^\/en/, '') || '/') : p;
-        const enPath = isEN ? p : ('/en' + (p === '/' ? '/' : p));
-        const fr = lang.querySelector('[data-lang="fr"]');
-        const en = lang.querySelector('[data-lang="en"]');
-        if (fr) { fr.setAttribute('href', frPath); fr.classList.toggle('navbar__lang-btn--active', !isEN); }
-        if (en) { en.setAttribute('href', enPath); en.classList.toggle('navbar__lang-btn--active', isEN); }
+        const chemins = {
+            fr: isEN ? (p.replace(/^\/en/, '') || '/') : p,
+            en: isEN ? p : ('/en' + (p === '/' ? '/' : p)),
+        };
+        container.querySelectorAll('a[data-lang]').forEach((lien) => {
+            const cible = chemins[lien.dataset.lang];
+            if (cible) lien.setAttribute('href', cible);
+        });
     }
 
     // ========================================

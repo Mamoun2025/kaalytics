@@ -17,28 +17,29 @@ COMPOSANTS = [
 ]
 CSS_MOBILE = RACINE / "assets" / "css" / "layout" / "_navbar-mobile.css"
 MAIN_CSS = RACINE / "assets" / "css" / "main.css"
+CSS_THEME_NAV = RACINE / "assets" / "css" / "theme" / "navigation.css"
 
 
 def _lire(chemin):
     return chemin.read_text(encoding="utf-8")
 
 
-def test_le_cta_ne_porte_aucun_style_en_ligne():
-    """Un style en ligne bat toute media query : le CTA redeviendrait
-    impossible a masquer et repousserait le burger hors de l'ecran."""
+def test_la_barre_ne_porte_plus_de_bouton_d_appel():
+    """Mamoun, 09/12/2026 : « Nous contacter » sort de la barre pour lui laisser
+    la place ; le contact vit dans le panneau et en pastille flottante."""
     for composant in COMPOSANTS:
         html = _lire(composant)
-        balise = re.search(r"<a[^>]*navbar__cta-desktop[^>]*>", html)
-        assert balise, f"CTA introuvable dans {composant.name}"
-        assert "style=" not in balise.group(0), (
-            f"{composant.name} : le CTA porte un style en ligne, "
-            f"il ne pourra pas etre masque en mobile"
+        assert "navbar__cta-desktop" not in html, composant.name
+        assert 'class="contact-flottant"' in html, composant.name
+        appel = re.search(r"<a[^>]*navbar__appel[^>]*>", html)
+        assert appel and "style=" not in appel.group(0), (
+            f"{composant.name} : bouton d'appel du panneau absent ou en style en ligne"
         )
 
 
 def test_le_css_mobile_est_charge_apres_les_boutons():
-    """`.btn { display: inline-flex }` et `.navbar__cta-desktop
-    { display: none }` ont la meme specificite : seul l'ordre les departage."""
+    """`.btn { display: inline-flex }` et les regles de la barre ont la meme
+    specificite : seul l'ordre les departage."""
     css = _lire(MAIN_CSS)
     rang_boutons = css.index("components/_buttons.css")
     rang_nav_mobile = css.index("layout/_navbar-mobile.css")
@@ -47,18 +48,28 @@ def test_le_css_mobile_est_charge_apres_les_boutons():
     )
 
 
-def test_le_cta_est_masque_sous_1024px():
-    css = _lire(CSS_MOBILE)
-    bloc = re.search(r"@media \(max-width: 1024px\) \{(.+?)\n\}", css, re.S)
-    assert bloc, "aucun bloc @media 1024px dans le CSS de la nav mobile"
-    assert re.search(r"\.navbar__cta-desktop\s*\{\s*display:\s*none", bloc.group(1)), (
-        "le CTA n'est pas masque sous 1024px"
-    )
+def test_liens_complets_des_768px_et_burger_dessous():
+    """La barre complete reste visible sur les petits ecrans (tablette en
+    portrait) ; le bouton menu ne sert que sous 768 px."""
+    css = _lire(CSS_THEME_NAV)
+    bloc = re.search(r"@media \(min-width: 768px\) \{(.+?)\n\}", css, re.S)
+    assert bloc, "aucun bloc 768px dans le theme de la barre"
+    assert re.search(r"\.navbar__nav \{ display: flex", bloc.group(1))
+    assert re.search(r"\.navbar__mobile-toggle \{ display: none", bloc.group(1))
+
+
+def test_les_menus_deroulants_sont_des_boutons():
+    """Un lien « #modules » ajoutait l'ancre a l'adresse et faisait sauter la
+    page au doigt (tablette, 09/12/2026)."""
+    for composant in COMPOSANTS:
+        html = _lire(composant)
+        assert 'href="#' not in html, composant.name
+        assert len(re.findall(r'<button[^>]*navbar__link--dropdown[^>]*aria-expanded="false"', html)) == 3
 
 
 def test_la_cible_tactile_du_burger_atteint_44px():
     """En dessous de 44px la cible devient difficile a viser au doigt."""
-    css = _lire(CSS_MOBILE)
+    css = _lire(CSS_THEME_NAV)
     bloc = re.search(
         r"\.navbar \.navbar__mobile-toggle \{(.+?)\}", css, re.S
     )
@@ -110,7 +121,7 @@ def test_le_panneau_se_ferme_au_clavier_et_au_clic_exterieur():
     loader = _lire(RACINE / "components" / "navbar" / "navbar-loader.js")
     assert "'Escape'" in loader, "Echap ne ferme pas le panneau"
     assert "mobileMenu.contains(e.target)" in loader, "le clic exterieur ne ferme pas"
-    assert "window.innerWidth > 1024" in loader, (
+    assert "window.innerWidth > 767" in loader, (
         "le panneau reste ouvert au retour vers le desktop"
     )
     assert "mobileToggle.focus()" in loader, "le focus n'est pas rendu au bouton"

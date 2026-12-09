@@ -3,8 +3,10 @@
  * nav qui se déplie doit être jolie quand elle se déplie ». Panneau de verre sombre, visuels du Studio à la place des
  * icônes au trait (modules : icônes en verre ; industries et ressources : miniature de la page), ouverture en glissé,
  * entrées en décalé. Transform et opacity seulement.
+ * 09/12/2026 : ouverture pilotée par menus-barre.js (classe is-ouvert : souris, doigt, clavier), barre complète dès 768 px ;
+ * sous 1180 px, panneaux centrés sous la barre (sinon le panneau Modules sort de l'écran à gauche).
  */
-@media (min-width: 1025px) {
+@media (min-width: 768px) {
     .navbar .navbar__dropdown-menu {
         top: calc(100% + 14px); min-width: 320px; padding: 10px; border: 0; border-radius: 22px;
         background:
@@ -16,8 +18,7 @@
         transform: translateX(-50%) translateY(12px) scale(0.97); transform-origin: top center;
         transition: opacity 0.22s ease, transform 0.38s var(--sortie, ease), visibility 0s linear 0.38s;
     }
-    .navbar .navbar__dropdown:hover .navbar__dropdown-menu,
-    .navbar .navbar__dropdown:focus-within .navbar__dropdown-menu {
+    .navbar .navbar__dropdown.is-ouvert .navbar__dropdown-menu {
         opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0) scale(1);
         transition: opacity 0.22s ease, transform 0.38s var(--sortie, ease), visibility 0s;
     }
@@ -60,21 +61,34 @@
 
     /* Entrées en décalé à l'ouverture */
     @media (prefers-reduced-motion: no-preference) {
-        .navbar .navbar__dropdown:hover .navbar__dropdown-item { animation: menu-entree 0.42s var(--sortie, ease) both; }
-        .navbar .navbar__dropdown:hover .navbar__dropdown-item:nth-child(2) { animation-delay: 0.03s; }
-        .navbar .navbar__dropdown:hover .navbar__dropdown-item:nth-child(3) { animation-delay: 0.06s; }
-        .navbar .navbar__dropdown:hover .navbar__dropdown-item:nth-child(4) { animation-delay: 0.09s; }
-        .navbar .navbar__dropdown:hover .navbar__dropdown-item:nth-child(5) { animation-delay: 0.12s; }
-        .navbar .navbar__dropdown:hover .navbar__dropdown-item:nth-child(6) { animation-delay: 0.15s; }
-        .navbar .navbar__dropdown:hover .navbar__dropdown-item:nth-child(7) { animation-delay: 0.18s; }
-        .navbar .navbar__dropdown:hover .navbar__dropdown-item:nth-child(8) { animation-delay: 0.21s; }
+        .navbar .navbar__dropdown.is-ouvert .navbar__dropdown-item { animation: menu-entree 0.42s var(--sortie, ease) both; }
+        .navbar .navbar__dropdown.is-ouvert .navbar__dropdown-item:nth-child(2) { animation-delay: 0.03s; }
+        .navbar .navbar__dropdown.is-ouvert .navbar__dropdown-item:nth-child(3) { animation-delay: 0.06s; }
+        .navbar .navbar__dropdown.is-ouvert .navbar__dropdown-item:nth-child(4) { animation-delay: 0.09s; }
+        .navbar .navbar__dropdown.is-ouvert .navbar__dropdown-item:nth-child(5) { animation-delay: 0.12s; }
+        .navbar .navbar__dropdown.is-ouvert .navbar__dropdown-item:nth-child(6) { animation-delay: 0.15s; }
+        .navbar .navbar__dropdown.is-ouvert .navbar__dropdown-item:nth-child(7) { animation-delay: 0.18s; }
+        .navbar .navbar__dropdown.is-ouvert .navbar__dropdown-item:nth-child(8) { animation-delay: 0.21s; }
     }
 }
 
-@media (min-width: 1025px) {
+@media (min-width: 768px) {
     /* Colonnes à miniatures : même largeur de vignette pour tous, textes alignés (FAQ garde son icône) */
     .navbar .navbar__dropdown-menu:has(.navbar__dropdown-icon--vignette) .navbar__dropdown-icon { width: 58px; flex-basis: 58px; height: 42px; border-radius: 10px; }
     /* Page en cours dans un menu : cadre lumineux plutôt que le trait souligné des liens de la barre */
     .navbar .navbar__dropdown-item.navbar__link--active::before, .navbar .navbar__dropdown-item.navbar__link--active::after { display: none; }
     .navbar .navbar__dropdown-item.navbar__link--active { background: rgba(52, 211, 153, 0.08); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.45); }
 }
+
+/* Barre complète sur petits écrans : panneau centré sur la barre, largeur bornée à l'écran */
+@media (min-width: 768px) and (max-width: 1180px) {
+    .navbar .navbar__dropdown { position: static; }
+    .navbar .navbar__dropdown-menu { top: calc(100% - 2px); max-width: calc(100vw - 32px); }
+}
+/* Tête de menu : bouton sans habillage de bouton */
+.navbar button.navbar__link { background: none; border: 0; padding: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+/* L'ancien survol de _navbar.css (importé sans numéro de version, donc parfois en cache) ne doit plus rien ouvrir :
+   au doigt, le survol reste collé après un toucher et le menu ne se refermait plus. */
+.navbar .navbar__dropdown:not(.is-ouvert) .navbar__dropdown-menu { opacity: 0; visibility: hidden; }
+.navbar .navbar__dropdown:not(.is-ouvert) .navbar__link--dropdown::after { transform: none; }
+.navbar .navbar__dropdown.is-ouvert .navbar__link--dropdown::after { transform: rotate(180deg); }
