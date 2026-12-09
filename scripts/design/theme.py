@@ -61,6 +61,15 @@ def _recolorer_groupe(motif: re.Pattern, html: str) -> str:
     return motif.sub(lambda m: m.group(1) + recolorer(m.group(2)) + m.group(3), html)
 
 
+_VERSION = re.compile(r"(/assets/(?:css|js)/theme/[\w-]+\.(?:css|js))\?v=(\d+)")
+
+
+def retards(html: str) -> list[str]:
+    """Feuilles du thème dont la page porte une version plus récente que BRANCHEMENT (le script rétrograderait)."""
+    voulu = {chemin: int(v) for chemin, v in _VERSION.findall(BRANCHEMENT)}
+    return sorted({f"{c} : page v{v}, script v{voulu[c]}" for c, v in _VERSION.findall(html) if c in voulu and int(v) > voulu[c]})
+
+
 def traiter_html(html: str, brancher: bool) -> str:
     for motif in (_STYLE_BLOC, _STYLE_ATTR, _SVG_ATTR):
         html = _recolorer_groupe(motif, html)
@@ -79,6 +88,8 @@ def appliquer(ecrire: bool) -> list[str]:
     for chemin, genre in travaux:
         fichier = RACINE / chemin
         avant = fichier.read_text(encoding="utf-8")
+        if genre == "page" and retards(avant):
+            sys.exit(f"{chemin} : versions plus récentes que theme.py, à reporter dans BRANCHEMENT\n" + "\n".join(retards(avant)))
         apres = recolorer(avant) if genre == "css" else traiter_html(avant, brancher=genre == "page")
         if apres != avant:
             modifies.append(chemin)
