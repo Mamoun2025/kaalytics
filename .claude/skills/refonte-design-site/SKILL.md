@@ -73,3 +73,5 @@ pages, v9 et v7 dans le script) : le lancer rétrograde alors des feuilles. Avan
 - Jamais d'export plus petit que la source. Toujours changer `VERSION` (?v=) : /assets est en cache un an.
 - Étalonnage du site à reproduire sur un original : régression couleur apprise sur les deux images (écart < 2/255).
 - Ultra HD (x2 par IA, film 3840) : commande au Studio, `~/VI.Studio/projets/20261209-hd-kaalytics/COMMANDE-ultra-hd.md`.
+- Contrôle en ligne : seulement après avoir vu la nouvelle version servie (attendre un marqueur, ex. le nouveau `?v=`,
+  dans la page), dans la même chaîne `&&` que la publication ; sinon on contrôle l'ancienne production (F013, 09/12).
