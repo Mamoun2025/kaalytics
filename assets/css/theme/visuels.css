@@ -32,6 +32,9 @@
 
 @media (max-width: 700px) {
     .visuel-page img { opacity: 0.66; }
+    /* En-têtes très hauts sur téléphone (jusqu'à 1600 px) : l'image couvrait tout et s'agrandissait x3 ; le bas est
+       fondu dans le noir de toute façon, on borne sa hauteur (HD, Mamoun 09/12/2026) */
+    .visuel-page { bottom: auto; height: min(100%, 820px); }
 }
 
 /* Pages intérieures : nappe de particules du Studio en fond fixe, très discrète, sous tout le contenu (Mamoun, 28/11 :
