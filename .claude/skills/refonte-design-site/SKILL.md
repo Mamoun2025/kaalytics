@@ -62,3 +62,14 @@ Aperçu : https://kaalytics-git-refonte-maquette-accueil-mamoun2025s-projects.ve
 `BRANCHEMENT` de `scripts/design/theme.py` peut être en retard sur les pages (09/12 : boutons v10 et ergonomie v8 dans les
 pages, v9 et v7 dans le script) : le lancer rétrograde alors des feuilles. Avant : recenser les `?v=` des pages
 (`git show HEAD:<page>`), caler le script dessus, puis monter seulement ce qu'on change. Après : `versions_cache.py`.
+
+## Images en HD (Mamoun, 09/12/2026 : « HD partout dans le site, Ultra HD même »)
+
+- Mesure : `lourd python3 scripts/design/nettete.py DIR [pages]` (ordinateur 1920 à 150 %, téléphone densité 3 ;
+  facteur > 1 = image agrandie par le navigateur, donc floue). À lancer avant toute mise en ligne d'images.
+- Export : `scripts/design/webp_hd.py` (cwebp qualité 94, -sharp_yuv ; à 85 les dégradés sombres font des pavés).
+- En-têtes : `python3 -m scripts.design.visuels --sources ~/VI.Studio/projets/20261209-hd-kaalytics/sources/visuels`
+  (pleine définition + 1280/1920, srcset, sizes 250vw sur téléphone). Fonds de l'accueil : `python3 -m scripts.design.fonds_hd`.
+- Jamais d'export plus petit que la source. Toujours changer `VERSION` (?v=) : /assets est en cache un an.
+- Étalonnage du site à reproduire sur un original : régression couleur apprise sur les deux images (écart < 2/255).
+- Ultra HD (x2 par IA, film 3840) : commande au Studio, `~/VI.Studio/projets/20261209-hd-kaalytics/COMMANDE-ultra-hd.md`.
