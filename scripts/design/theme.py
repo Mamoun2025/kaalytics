@@ -27,14 +27,15 @@ BRANCHEMENT = (
     '    <link rel="stylesheet" href="/assets/css/theme/composants.css?v=2">\n'
     '    <link rel="stylesheet" href="/assets/css/theme/visuels.css?v=7">\n'
     '    <link rel="stylesheet" href="/assets/css/theme/boutons.css?v=10">\n'
-    '    <link rel="stylesheet" href="/assets/css/theme/navigation.css?v=10">\n'
-    '    <link rel="stylesheet" href="/assets/css/theme/navigation-panneau.css?v=2">\n'
+    '    <link rel="stylesheet" href="/assets/css/theme/navigation.css?v=11">\n'
+    '    <link rel="stylesheet" href="/assets/css/theme/navigation-panneau.css?v=3">\n'
     '    <link rel="stylesheet" href="/assets/css/theme/contact-flottant.css?v=1">\n'
     '    <link rel="stylesheet" href="/assets/css/theme/menus.css?v=4">\n'
     '    <link rel="stylesheet" href="/assets/css/theme/marque.css?v=2">\n'
     '    <link rel="stylesheet" href="/assets/css/theme/ergonomie.css?v=8">\n'
     '    <script defer src="/assets/js/theme/navigation.js?v=3"></script>\n'
     '    <script defer src="/assets/js/theme/menus-barre.js?v=1"></script>\n'
+    '    <script defer src="/assets/js/theme/menu-feuille.js?v=1"></script>\n'
 )
 INTACTS = {"assets/css/sections/hero-film.css"}  # hero v4 : aucune régression tolérée
 PAGES_EXCLUES = {"products/daedalia.html"}  # Daedalia garde son bleu (palette validée le 23/11/2026)

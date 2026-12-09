@@ -1,81 +1,101 @@
 /**
- * Thème Kaalytics 2026 : panneau de navigation du téléphone (sous 460 px), v3 du 09/12/2026.
- * Le panneau couvre l'écran sous la barre, qui reste au-dessus (logo entier, bouton de fermeture) ; il passe aussi
- * au-dessus du bandeau des cookies, qui cachait « Parler à un expert » (constat du 09/12). Fondu et entrée en décalé,
- * transform et opacity seulement. Zones de toucher de 44 px au moins.
+ * Thème Kaalytics 2026 : menu du téléphone (sous 460 px), variante C « Feuille » choisie par Mamoun le 09/12/2026.
+ * Une feuille monte du bas, à portée du pouce ; la barre (nom et bouton) reste en place au-dessus d'un voile.
+ * Tuiles : Modules, Industries, Ressources ouvrent leur liste, qui glisse à la place (menu-feuille.js) ; Méthode et
+ * À propos mènent directement à leur page. Pied : « Parler à un expert » et la langue.
+ * Le panneau passe au-dessus du bandeau des cookies. Transform et opacity seulement ; cibles de 44 px au moins.
  */
 .navbar.navbar--menu-ouvert { z-index: 10001; }
 body.menu-open { overflow: hidden; }
 
+/* Le panneau est le voile : le toucher ferme le menu (navbar-loader.js) */
 .navbar .navbar__mobile-menu {
-    position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column;
-    padding: calc(var(--navbar-height, 72px) + 4px) 0 0; overflow-y: auto; overscroll-behavior: contain;
-    background:
-        radial-gradient(120% 55% at 100% 0%, rgba(16, 185, 129, 0.2), transparent 62%),
-        radial-gradient(90% 50% at 0% 100%, rgba(24, 76, 61, 0.55), transparent 70%),
-        #040a08;
-    -webkit-backdrop-filter: none; backdrop-filter: none;
+    position: fixed; inset: 0; z-index: 1; display: block; padding: 0; overflow: hidden;
+    background: rgba(1, 5, 4, 0.6); -webkit-backdrop-filter: none; backdrop-filter: none;
     transform: none; opacity: 0; visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    transition: opacity 0.35s ease, visibility 0s linear 0.55s;
 }
 .navbar .navbar__mobile-menu.active { opacity: 1; visibility: visible; transition: opacity 0.35s ease, visibility 0s; }
 @media (min-width: 460px) { .navbar .navbar__mobile-menu { display: none; } }
 
-.navbar__mobile-menu .navbar__mobile-nav { padding: 8px 22px; display: flex; flex-direction: column; gap: 0; }
+.navbar .feuille {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: min(560px, calc(100% - 84px)); display: flex; flex-direction: column;
+    padding: 10px 18px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0;
+    background: linear-gradient(180deg, #10211c, #060d0b);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(167, 243, 208, 0.08), 0 -24px 60px -20px #000;
+    transform: translateY(102%); transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.navbar .navbar__mobile-menu.active .feuille { transform: none; }
+.feuille__poignee { flex: 0 0 auto; width: 40px; height: 5px; border-radius: 5px; margin: 0 auto 14px; background: rgba(143, 165, 156, 0.4); }
 
-/* Entrées principales : grandes, filet fin */
-.navbar__mobile-menu .mobile-link--top, .navbar__mobile-menu .mobile-group__title {
-    display: flex; align-items: center; justify-content: space-between;
-    min-height: 62px; padding: 0 2px;
-    font: 600 1.45rem/1.15 var(--font-titre, 'Inter Tight', sans-serif); letter-spacing: -0.02em;
-    color: #ecfdf5; border-bottom: 1px solid rgba(143, 165, 156, 0.13); border-radius: 0;
-    list-style: none; cursor: pointer; background: none;
+/* Deux vues côte à côte : les tuiles, puis la liste choisie qui glisse à leur place */
+.feuille__vues { position: relative; flex: 1; overflow: hidden; }
+.feuille__vue {
+    position: absolute; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.navbar__mobile-menu .mobile-group { border: 0; margin: 0; padding: 0; }
-.navbar__mobile-menu .mobile-group__title::-webkit-details-marker { display: none; }
-.navbar__mobile-menu .mobile-group__title::after {
-    content: ''; flex: 0 0 32px; width: 32px; height: 32px; margin: 0; border: 0; border-radius: 50%; transform: none;
-    background: rgba(16, 185, 129, 0.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 14px no-repeat;
-    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.35);
-    transition: transform 0.3s var(--sortie, ease);
-}
-.navbar__mobile-menu .mobile-group[open] .mobile-group__title::after { transform: rotate(180deg); margin: 0; }
-.navbar__mobile-menu .mobile-group[open] .mobile-group__title { color: #34d399; border-bottom-color: transparent; }
+.feuille__vue--detail { transform: translateX(105%); }
+.feuille[data-vue]:not([data-vue=""]) .feuille__vue--accueil { transform: translateX(-105%); }
+.feuille[data-vue="modules"] #feuille-modules,
+.feuille[data-vue="industries"] #feuille-industries,
+.feuille[data-vue="ressources"] #feuille-ressources { transform: none; }
 
-/* Sous-menus : tuiles en deux colonnes */
-.navbar__mobile-menu .mobile-group__items {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-    padding: 4px 0 16px; border-bottom: 1px solid rgba(143, 165, 156, 0.13);
+/* Tuiles */
+.navbar__mobile-menu .feuille__tuiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0; }
+.navbar__mobile-menu .feuille__tuile {
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 4px;
+    min-height: 96px; margin: 0; padding: 14px; border: 0; border-radius: 18px; text-align: left; cursor: pointer;
+    font: 600 1.2rem/1.1 var(--font-titre, 'Inter Tight', sans-serif); letter-spacing: -0.01em; color: #ecfdf5;
+    background: linear-gradient(160deg, rgba(52, 211, 153, 0.22), rgba(10, 24, 20, 0.95));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(167, 243, 208, 0.14);
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
 }
-.navbar__mobile-menu .mobile-group__items .mobile-link {
-    display: flex; align-items: center; min-height: 52px; padding: 10px 12px; margin: 0;
-    border-radius: 14px; font: 500 0.88rem/1.25 var(--font-primary, 'Inter', sans-serif); color: #d6e6de;
-    background: linear-gradient(180deg, rgba(19, 42, 36, 0.85), rgba(10, 21, 18, 0.85));
+.navbar__mobile-menu .feuille__tuile span { font: 500 0.75rem/1.3 var(--font-primary, 'Inter', sans-serif); letter-spacing: 0; color: #8fa59c; }
+.navbar__mobile-menu .feuille__tuile:active { transform: scale(0.98); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.6); }
+.navbar__mobile-menu .feuille__tuile--large { grid-column: span 2; min-height: 62px; flex-direction: row; justify-content: space-between; align-items: center; }
+
+/* Liste d'une section */
+.feuille__retour {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px 0 0;
+    background: none; border: 0; cursor: pointer; font: 600 0.95rem/1 var(--font-primary, 'Inter', sans-serif); color: #34d399;
+}
+.feuille__retour::before {
+    content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+}
+.feuille__titre { margin: 2px 0 12px; font: 600 1.6rem/1.1 var(--font-titre, 'Inter Tight', sans-serif); letter-spacing: -0.02em; color: #ecfdf5; }
+.feuille__liens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 8px; }
+.navbar__mobile-menu .feuille__liens .mobile-link {
+    display: flex; align-items: center; min-height: 52px; margin: 0; padding: 10px 12px; border: 0; border-radius: 14px;
+    font: 500 0.88rem/1.25 var(--font-primary, 'Inter', sans-serif); color: #d6e6de;
+    background: linear-gradient(180deg, rgba(19, 42, 36, 0.9), rgba(10, 21, 18, 0.9));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 0 0 1px rgba(143, 165, 156, 0.16);
 }
-.navbar__mobile-menu .mobile-group__items .mobile-link:active { box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.6); color: #ecfdf5; }
+.navbar__mobile-menu .feuille__liens .mobile-link:active { box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.6); color: #ecfdf5; }
+.navbar__mobile-menu .navbar__link--active { box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.55); }
 
-/* Pied : bouton d'appel pleine largeur, langue en toutes lettres dessous */
+/* Pied : bouton d'appel, langue */
 .navbar__mobile-menu .navbar__mobile-actions {
-    margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 6px;
-    padding: 20px 22px calc(18px + env(safe-area-inset-bottom, 0px)); border-top: 0;
+    margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 0 0; border: 0;
 }
 .navbar__mobile-menu .navbar__appel {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; min-height: 56px; border-radius: 6px; font-size: 1.02rem;
+    width: 100%; min-height: 54px; border-radius: 12px; font-size: 1rem;
 }
 .navbar__mobile-menu .navbar__langue--panneau { letter-spacing: 0.04em; font-size: 0.82rem; font-weight: 500; }
 
-/* Entrée du contenu à l'ouverture */
+/* Entrée des tuiles, en décalé, après la montée de la feuille */
 @media (prefers-reduced-motion: no-preference) {
-    .navbar__mobile-menu.active .navbar__mobile-nav > *, .navbar__mobile-menu.active .navbar__mobile-actions {
-        animation: menu-entree 0.5s var(--sortie, ease) both;
+    .navbar__mobile-menu.active .feuille__tuile, .navbar__mobile-menu.active .navbar__mobile-actions {
+        animation: menu-entree 0.5s var(--sortie, ease) both 0.12s;
     }
-    .navbar__mobile-menu.active .navbar__mobile-nav > :nth-child(2) { animation-delay: 0.04s; }
-    .navbar__mobile-menu.active .navbar__mobile-nav > :nth-child(3) { animation-delay: 0.08s; }
-    .navbar__mobile-menu.active .navbar__mobile-nav > :nth-child(4) { animation-delay: 0.12s; }
-    .navbar__mobile-menu.active .navbar__mobile-nav > :nth-child(5) { animation-delay: 0.16s; }
-    .navbar__mobile-menu.active .navbar__mobile-actions { animation-delay: 0.2s; }
+    .navbar__mobile-menu.active .feuille__tuile:nth-child(2) { animation-delay: 0.16s; }
+    .navbar__mobile-menu.active .feuille__tuile:nth-child(3) { animation-delay: 0.2s; }
+    .navbar__mobile-menu.active .feuille__tuile:nth-child(4) { animation-delay: 0.24s; }
+    .navbar__mobile-menu.active .feuille__tuile:nth-child(5) { animation-delay: 0.28s; }
+    .navbar__mobile-menu.active .navbar__mobile-actions { animation-delay: 0.32s; }
 }
 @keyframes menu-entree { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .navbar .navbar__mobile-menu, .navbar .navbar__mobile-menu.active { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .navbar .navbar__mobile-menu, .navbar .navbar__mobile-menu.active, .navbar .feuille, .feuille__vue { transition: none; }
+}
