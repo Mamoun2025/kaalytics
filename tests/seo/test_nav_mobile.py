@@ -48,12 +48,12 @@ def test_le_css_mobile_est_charge_apres_les_boutons():
     )
 
 
-def test_liens_complets_des_768px_et_burger_dessous():
+def test_liens_complets_des_460px_et_burger_dessous():
     """La barre complete reste visible sur les petits ecrans (tablette en
-    portrait) ; le bouton menu ne sert que sous 768 px."""
+    portrait, petit ecran) ; le bouton menu ne sert que sous 460 px."""
     css = _lire(CSS_THEME_NAV)
-    bloc = re.search(r"@media \(min-width: 768px\) \{(.+?)\n\}", css, re.S)
-    assert bloc, "aucun bloc 768px dans le theme de la barre"
+    bloc = re.search(r"@media \(min-width: 460px\) \{(.+?)\n\}", css, re.S)
+    assert bloc, "aucun bloc 460px dans le theme de la barre"
     assert re.search(r"\.navbar__nav \{ display: flex", bloc.group(1))
     assert re.search(r"\.navbar__mobile-toggle \{ display: none", bloc.group(1))
 
@@ -121,7 +121,7 @@ def test_le_panneau_se_ferme_au_clavier_et_au_clic_exterieur():
     loader = _lire(RACINE / "components" / "navbar" / "navbar-loader.js")
     assert "'Escape'" in loader, "Echap ne ferme pas le panneau"
     assert "mobileMenu.contains(e.target)" in loader, "le clic exterieur ne ferme pas"
-    assert "window.innerWidth > 767" in loader, (
+    assert "window.innerWidth > 459" in loader, (
         "le panneau reste ouvert au retour vers le desktop"
     )
     assert "mobileToggle.focus()" in loader, "le focus n'est pas rendu au bouton"

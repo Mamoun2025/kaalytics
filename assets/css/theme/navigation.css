@@ -6,7 +6,7 @@
  * - En haut de page : barre transparente, posée sur le film.
  * - Dès qu'on défile : capsule de verre (flou, relief, filet émeraude) qui laisse passer les couleurs de la section ;
  *   un éclat la traverse une fois à sa formation ; à la souris, un reflet suit le curseur le long de l'arête.
- * - La barre ne disparaît plus. Liens complets dès 768 px ; dessous, logo et bouton menu seulement.
+ * - La barre ne disparaît plus. Liens complets dès 460 px (langue puis nom retirés en dessous de 740 et 600 px).
  * Le panneau du téléphone : navigation-panneau.css. Le contact flottant : contact-flottant.css. Mouvements : navigation.js.
  * Tout ce qui bouge passe par transform et opacity ; le flou ne porte que sur la capsule (petite surface).
  */
@@ -123,19 +123,32 @@
 }
 .navbar .navbar__mobile-toggle:active::after { inset: 3px 1px 2px; }
 
-/* ---------- Largeurs ---------- */
-/* Barre complète de 768 à 1180 px : marges et écarts resserrés, rien ne passe sur deux lignes */
-@media (min-width: 768px) {
+/* ---------- Largeurs ----------
+   Mamoun, 09/12 : garder les sections en haut le plus longtemps possible ; on retire d'abord la langue, puis le nom.
+   Seuils mesurés en français (liens 358 px à 0,84 rem, nom 110 px, langue 52 px ; l'anglais est plus court).
+   740 px et plus : nom, liens, langue. 600-739 : nom et liens. 460-599 : liens seuls, centrés. Sous 460 : nom et menu. */
+@media (min-width: 460px) {
     .navbar .navbar__nav { display: flex; }
     .navbar .navbar__link { white-space: nowrap; }
     .navbar.navbar .navbar__mobile-toggle { display: none; }
 }
-@media (min-width: 768px) and (max-width: 1180px) {
+@media (min-width: 460px) and (max-width: 1180px) {
     .navbar .navbar__container { padding: 0 24px; column-gap: 16px; }
     .navbar .navbar__link { font-size: 0.84rem; }
 }
-/* Téléphone : logo et bouton menu ; la langue passe dans le panneau */
-@media (max-width: 767px) {
+@media (min-width: 460px) and (max-width: 739px) {
+    .navbar .navbar__container { display: flex; justify-content: space-between; padding: 0 20px; }
+    .navbar .navbar__actions { display: none; }
+    .navbar .navbar__nav { gap: clamp(12px, 2.6vw, 20px); }
+    .navbar .navbar__verre { inset: 9px -9px; border-radius: 16px; }
+}
+@media (min-width: 460px) and (max-width: 599px) {
+    .navbar .navbar__container { justify-content: center; padding: 0 14px; }
+    .navbar .navbar__logo { display: none; }
+    .navbar .navbar__link { font-size: 0.8rem; }
+}
+/* Téléphone : nom et bouton menu ; la langue passe dans le panneau */
+@media (max-width: 459px) {
     .navbar .navbar__container { display: flex; justify-content: space-between; padding: 0 18px; }
     .navbar .navbar__nav, .navbar .navbar__actions > .navbar__langue { display: none; }
     .navbar.navbar .navbar__mobile-toggle { display: inline-grid; }

@@ -1,5 +1,5 @@
 /**
- * Thème Kaalytics 2026 : panneau de navigation du téléphone (sous 768 px), v3 du 09/12/2026.
+ * Thème Kaalytics 2026 : panneau de navigation du téléphone (sous 460 px), v3 du 09/12/2026.
  * Le panneau couvre l'écran sous la barre, qui reste au-dessus (logo entier, bouton de fermeture) ; il passe aussi
  * au-dessus du bandeau des cookies, qui cachait « Parler à un expert » (constat du 09/12). Fondu et entrée en décalé,
  * transform et opacity seulement. Zones de toucher de 44 px au moins.
@@ -19,7 +19,7 @@ body.menu-open { overflow: hidden; }
     transition: opacity 0.3s ease, visibility 0s linear 0.3s;
 }
 .navbar .navbar__mobile-menu.active { opacity: 1; visibility: visible; transition: opacity 0.35s ease, visibility 0s; }
-@media (min-width: 768px) { .navbar .navbar__mobile-menu { display: none; } }
+@media (min-width: 460px) { .navbar .navbar__mobile-menu { display: none; } }
 
 .navbar__mobile-menu .navbar__mobile-nav { padding: 8px 22px; display: flex; flex-direction: column; gap: 0; }
 

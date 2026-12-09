@@ -3,10 +3,10 @@
  * nav qui se déplie doit être jolie quand elle se déplie ». Panneau de verre sombre, visuels du Studio à la place des
  * icônes au trait (modules : icônes en verre ; industries et ressources : miniature de la page), ouverture en glissé,
  * entrées en décalé. Transform et opacity seulement.
- * 09/12/2026 : ouverture pilotée par menus-barre.js (classe is-ouvert : souris, doigt, clavier), barre complète dès 768 px ;
+ * 09/12/2026 : ouverture pilotée par menus-barre.js (classe is-ouvert : souris, doigt, clavier), barre complète dès 460 px ;
  * sous 1180 px, panneaux centrés sous la barre (sinon le panneau Modules sort de l'écran à gauche).
  */
-@media (min-width: 768px) {
+@media (min-width: 460px) {
     .navbar .navbar__dropdown-menu {
         top: calc(100% + 14px); min-width: 320px; padding: 10px; border: 0; border-radius: 22px;
         background:
@@ -72,7 +72,7 @@
     }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 460px) {
     /* Colonnes à miniatures : même largeur de vignette pour tous, textes alignés (FAQ garde son icône) */
     .navbar .navbar__dropdown-menu:has(.navbar__dropdown-icon--vignette) .navbar__dropdown-icon { width: 58px; flex-basis: 58px; height: 42px; border-radius: 10px; }
     /* Page en cours dans un menu : cadre lumineux plutôt que le trait souligné des liens de la barre */
@@ -81,7 +81,7 @@
 }
 
 /* Barre complète sur petits écrans : panneau centré sur la barre, largeur bornée à l'écran */
-@media (min-width: 768px) and (max-width: 1180px) {
+@media (min-width: 460px) and (max-width: 1180px) {
     .navbar .navbar__dropdown { position: static; }
     .navbar .navbar__dropdown-menu { top: calc(100% - 2px); max-width: calc(100vw - 32px); }
 }
@@ -92,3 +92,13 @@
 .navbar .navbar__dropdown:not(.is-ouvert) .navbar__dropdown-menu { opacity: 0; visibility: hidden; }
 .navbar .navbar__dropdown:not(.is-ouvert) .navbar__link--dropdown::after { transform: none; }
 .navbar .navbar__dropdown.is-ouvert .navbar__link--dropdown::after { transform: rotate(180deg); }
+/* Écrans étroits (460-639 px) : une colonne, panneau borné à la hauteur de l'écran (téléphone en paysage) */
+@media (min-width: 460px) and (max-width: 639px) {
+    .navbar .navbar__dropdown-menu:has(.navbar__dropdown-icon--image),
+    .navbar .navbar__dropdown-menu:has(.navbar__dropdown-icon--vignette) { grid-template-columns: minmax(0, 1fr); min-width: 0; width: calc(100vw - 32px); }
+}
+@media (min-width: 460px) {
+    .navbar .navbar__dropdown-menu { max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+}
+/* Menu ouvert : la barre passe au-dessus du bandeau des cookies, qui en cachait le bas sur les écrans étroits */
+.navbar.navbar:has(.navbar__dropdown.is-ouvert) { z-index: 10001; }

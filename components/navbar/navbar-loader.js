@@ -232,7 +232,7 @@
         // Retour au desktop avec le panneau ouvert : il resterait affiche
         // par-dessus une navigation redevenue visible.
         window.addEventListener('resize', () => {
-            if (ouvert && window.innerWidth > 767) fermer();
+            if (ouvert && window.innerWidth > 459) fermer();
         });
     }
 
