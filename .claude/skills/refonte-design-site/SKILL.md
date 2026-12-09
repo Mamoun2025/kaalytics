@@ -48,7 +48,9 @@ Aperçu : https://kaalytics-git-refonte-maquette-accueil-mamoun2025s-projects.ve
   défilement `assets/js/theme/navigation.js` (seul maître de l'état : `navbar--capsule`, `navbar--loin`, reflet) ;
   menus déroulants `assets/js/theme/menus-barre.js` (classe `is-ouvert`, aucun survol en CSS).
 - Styles : `theme/navigation.css` (barre, verre), `navigation-panneau.css` (téléphone), `contact-flottant.css`, `menus.css`.
-- Liens complets dès 768 px, burger dessous. Pas de bouton d'appel dans la barre (Mamoun) : pastille flottante.
+- Seuils (Mamoun, 09/12 : sections en haut le plus longtemps possible) : 740+ nom, liens, langue ; 600-739 nom et liens ;
+  460-599 liens seuls centrés ; sous 460 nom et menu. Mesurés en français (liens 358 px à 0,84 rem, nom 110, langue 52).
+  Pas de bouton d'appel dans la barre (Mamoun) : pastille flottante. Menu ouvert : barre au-dessus des cookies.
 - La barre ne se cache jamais (le masquage coupait l'effet). Flou toléré sur la capsule et la pastille seulement.
 - Vérification : `lourd python3 <script>` avec `scripts.design.serveur_local.demarrer` (adresses sans .html), captures
   barre seule (clip 110 px de haut) à 1920/1440/1100/900/800/768/767/390/360, toucher des menus, menu ouvert avec cookies.
