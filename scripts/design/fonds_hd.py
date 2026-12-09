@@ -21,7 +21,8 @@ DOSSIER = RACINE / "assets/images/accueil/fonds"
 SOURCES = Path.home() / "VI.Studio/projets/20261209-hd-kaalytics/sources/fonds"
 UHD = SOURCES.parent.parent / "uhd/fonds"
 GRAND = 3840
-VERSION = "hd2"  # /assets est en cache un an : à changer à chaque réexport
+FONDU = 0.18  # haut et bas transparents : aucun bord entre les sections (le noir opaque en laissait un)
+VERSION = "hd3"  # /assets est en cache un an : à changer à chaque réexport
 PAGES = ["index.html", "en/index.html"]
 FEUILLES = ["assets/css/theme/visuels.css"]
 
@@ -56,9 +57,9 @@ def main() -> None:
     options = analyse.parse_args()
     noms = sorted(p.stem for p in options.sources.glob("*.png"))
     for nom in noms:
-        exporter(options.sources / f"{nom}.png", DOSSIER / f"{nom}.webp")
+        exporter(options.sources / f"{nom}.png", DOSSIER / f"{nom}.webp", fondu=FONDU)
         if (UHD / f"{nom}.png").exists():
-            exporter(UHD / f"{nom}.png", DOSSIER / f"{nom}-{GRAND}.webp", GRAND)
+            exporter(UHD / f"{nom}.png", DOSSIER / f"{nom}-{GRAND}.webp", GRAND, fondu=FONDU)
     for chemin in PAGES + FEUILLES:
         fichier = RACINE / chemin
         avant = fichier.read_text(encoding="utf-8")

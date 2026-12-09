@@ -168,3 +168,10 @@
 
 /* Hero hors de l'écran : reflet du titre et molette en pause (classe posée par accueil.js, mesure du 28/11) */
 .hero.hors-ecran .hero__title-highlight, .hero.hors-ecran .hero__scroll-wheel { animation-play-state: paused; }
+/* HD (Mamoun, 09/12/2026) : dans les sections très hautes, l'image couvrait toute la hauteur et s'agrandissait jusqu'à x1,7
+   (Modules, 2 400 px sur ordinateur) et x5,5 (ERP, 2 640 px sur téléphone). Elle est bornée et centrée : ces deux fonds
+   se fondent déjà dans le noir en haut et en bas, aucun bord ne se voit. */
+.accueil .scene--modules img { position: absolute; left: 0; top: 50%; max-height: 1500px; transform: translateY(-50%); }
+@media (max-width: 700px) {
+    .accueil .scene--erp img { position: absolute; left: 0; top: 50%; max-height: 1100px; transform: translateY(-50%); }
+}

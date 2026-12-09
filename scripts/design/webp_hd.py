@@ -12,11 +12,38 @@ from pathlib import Path
 QUALITE = 94
 
 
-def exporter(source: Path, cible: Path, largeur: int | None = None, qualite: int = QUALITE) -> Path:
-    """Écrit `cible` en WebP depuis `source`, réduit à `largeur` si donnée (jamais agrandi)."""
+def avec_fondu(source: Path, fondu: float) -> Path:
+    """Copie PNG de `source` dont le haut et le bas deviennent transparents sur `fondu` de la hauteur (courbe douce).
+    Les fonds de section glissent au défilement : un fondu vers le noir laisse un bord sur le dégradé de la page,
+    un fondu en transparence n'en laisse aucun."""
+    import tempfile
+
+    import numpy as np
+    from PIL import Image
+
+    with Image.open(source) as image:
+        rgb = np.asarray(image.convert("RGB"))
+    hauteur = rgb.shape[0]
+    t = np.clip(np.minimum(np.arange(hauteur), hauteur - 1 - np.arange(hauteur)) / (fondu * hauteur), 0, 1)
+    alpha = (t * t * (3 - 2 * t) * 255).astype(np.uint8)
+    rgba = np.dstack([rgb, np.repeat(alpha[:, None], rgb.shape[1], 1)])
+    temporaire = Path(tempfile.mkstemp(suffix=".png")[1])
+    Image.fromarray(rgba, "RGBA").save(temporaire)
+    return temporaire
+
+
+def exporter(source: Path, cible: Path, largeur: int | None = None, qualite: int = QUALITE, fondu: float = 0) -> Path:
+    """Écrit `cible` en WebP depuis `source`, réduit à `largeur` si donnée (jamais agrandi) ;
+    `fondu` > 0 : haut et bas transparents sur cette part de la hauteur."""
     cible.parent.mkdir(parents=True, exist_ok=True)
+    if fondu:
+        temporaire = avec_fondu(source, fondu)
+        try:
+            return exporter(temporaire, cible, largeur, qualite)
+        finally:
+            temporaire.unlink(missing_ok=True)
     if shutil.which("cwebp"):
-        commande = ["cwebp", "-quiet", "-q", str(qualite), "-m", "6", "-sharp_yuv", "-preset", "photo", "-metadata", "none"]
+        commande = ["cwebp", "-quiet", "-q", str(qualite), "-alpha_q", "100", "-m", "6", "-sharp_yuv", "-preset", "photo", "-metadata", "none"]
         if largeur:
             commande += ["-resize", str(largeur), "0"]
         subprocess.run(commande + [str(source), "-o", str(cible)], check=True)
