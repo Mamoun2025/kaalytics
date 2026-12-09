@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu téléphone Kaalytics</title>
+<meta name="claude:search" content="Banc d'essai de trois menus de navigation pour téléphone, sur fond sombre émeraude. On choisit une variante, on touche le bouton menu dans un faux écran de téléphone et le menu s'ouvre pour de vrai : panneau de verre, rideau plein écran ou feuille qui monte du bas. Sert à comparer le bouton, l'ouverture et la place du nom avant de toucher au site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Unbounded:wght@500&display=swap">
+<style>
+/* VOICE travail : banc d'essai sobre, l'objet testé au centre
+   IDEA un téléphone posé sur l'établi, son menu qu'on manipule pour de vrai
+   PICTURE l'écran du téléphone (faux site Kaalytics) avec sa barre de verre et le menu de la variante
+   COLOUR fond nuit #040a08, émeraude #10b981 / #34d399, texte #ecfdf5, gris vert #8fa59c
+   TYPE Inter Tight pour les entrées, Inter pour le reste, Unbounded pour le nom
+   LAYOUT ordinateur : choix et explication à gauche, téléphone à droite ; téléphone : choix en haut, écran plein cadre */
+:root{color-scheme:dark;--bg:#040a08;--ink:#ecfdf5;--doux:#8fa59c;--em:#10b981;--em2:#34d399;--filet:rgba(143,165,156,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.banc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+h1{font:700 clamp(30px,4vw,44px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.chapeau{color:var(--doux);margin:0 0 24px;max-width:38ch}
+.choix{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.choix button{min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;color:#b9cbc3;box-shadow:inset 0 0 0 1px var(--filet);transition:background .2s,color .2s,box-shadow .2s}
+.choix button[aria-pressed=true]{color:#04140f;background:linear-gradient(180deg,#5eeaa8,#1fbf88);box-shadow:none}
+.fiche h2{font:600 22px/1.2 'Inter Tight',sans-serif;margin:0 0 8px}
+.fiche ul{margin:0;padding:0;list-style:none;color:#c9d9d2}
+.fiche li{padding:9px 0;border-top:1px solid var(--filet)}
+.fiche li b{color:var(--ink);font-weight:600}
+.astuce{color:var(--doux);font-size:14px;margin-top:18px}
+
+/* Téléphone */
+.tel{position:relative;width:390px;height:780px;border-radius:44px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 10px #0b1411,0 0 0 11px #1d2d27,0 40px 80px -30px #000;isolation:isolate}
+.page{position:absolute;inset:0;padding:118px 24px 24px;background:radial-gradient(70% 38% at 78% 22%,rgba(16,185,129,.55),transparent 70%),radial-gradient(60% 30% at 10% 62%,rgba(13,148,136,.4),transparent 70%),radial-gradient(40% 20% at 90% 88%,rgba(52,211,153,.3),transparent 70%),var(--bg)}
+.page small{color:var(--em2);font-weight:600;font-size:13px}
+.page h3{font:700 40px/1.02 'Inter Tight',sans-serif;letter-spacing:-.03em;margin:8px 0 14px}
+.page h3 span{color:var(--em2)}
+.page p{color:#b9cbc3;margin:0 0 22px}
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cartes div{height:96px;border-radius:16px;background:linear-gradient(160deg,rgba(52,211,153,.35),rgba(6,20,16,.9));box-shadow:inset 0 0 0 1px rgba(167,243,208,.15)}
+.barre{position:absolute;z-index:6;top:12px;left:10px;right:10px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;padding:0 7px 0 18px;background:linear-gradient(180deg,rgba(30,62,52,.4),rgba(4,12,10,.55));-webkit-backdrop-filter:blur(20px) saturate(185%);backdrop-filter:blur(20px) saturate(185%);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 0 0 1px rgba(167,243,208,.1),0 14px 34px -16px #000}
+.nom{position:relative;font:500 18px/1 Unbounded,sans-serif;letter-spacing:-.045em;background:linear-gradient(180deg,#a7f3d0,#10b981);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.etiquette{position:absolute;left:18px;font:600 15px/1 'Inter Tight',sans-serif;color:var(--doux);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.tel.ouvert .nom{opacity:0;transform:translateY(-6px)}
+.tel.ouvert .etiquette{opacity:1;transform:none}
+.tel[data-v=c].ouvert .nom{opacity:1;transform:none}
+.tel[data-v=c] .etiquette{display:none}
+
+/* Boutons menu, un par variante */
+.bouton{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.bouton i{position:absolute;display:block;background:#d6f5e8;border-radius:2px;transition:transform .45s cubic-bezier(.2,.8,.2,1),width .3s,opacity .2s}
+.tel[data-v=a] .bouton{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(167,243,208,.28)}
+.tel[data-v=a] .bouton i{height:2px;right:13px;top:21px}
+.tel[data-v=a] .bouton i:nth-child(1){width:18px;transform:translateY(-4px)}
+.tel[data-v=a] .bouton i:nth-child(2){width:11px;transform:translateY(4px)}
+.tel[data-v=a] .bouton i:nth-child(n+3){display:none}
+.tel[data-v=a].ouvert .bouton i:nth-child(1){transform:rotate(45deg)}
+.tel[data-v=a].ouvert .bouton i:nth-child(2){width:18px;transform:rotate(-45deg)}
+.tel[data-v=b] .bouton{width:auto;padding:0 16px 0 18px;border-radius:999px;gap:10px;display:flex;align-items:center;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(167,243,208,.22);font-weight:600;font-size:14px}
+.tel[data-v=b] .bouton .mot{min-width:48px;text-align:left}
+.tel[data-v=b] .bouton .traits{position:relative;width:16px;height:10px}
+.tel[data-v=b] .bouton i{height:2px;width:16px;left:0}
+.tel[data-v=b] .bouton i:nth-child(1){top:0}
+.tel[data-v=b] .bouton i:nth-child(2){bottom:0}
+.tel[data-v=b] .bouton i:nth-child(n+3){display:none}
+.tel[data-v=b].ouvert .bouton i:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.tel[data-v=b].ouvert .bouton i:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+.tel[data-v=c] .bouton{border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(167,243,208,.28)}
+.tel[data-v=c] .bouton i{top:18.5px;left:18.5px;width:7px;height:7px;border-radius:2px;background:var(--em2);box-shadow:0 0 0 1px rgba(4,20,15,.5)}
+.tel[data-v=c] .bouton i:nth-child(1){transform:translate(-5px,-5px)}
+.tel[data-v=c] .bouton i:nth-child(2){transform:translate(5px,-5px)}
+.tel[data-v=c] .bouton i:nth-child(3){transform:translate(-5px,5px)}
+.tel[data-v=c] .bouton i:nth-child(4){transform:translate(5px,5px)}
+.tel[data-v=c].ouvert .bouton i:nth-child(1){transform:translate(-4px,-4px) rotate(45deg)}
+.tel[data-v=c].ouvert .bouton i:nth-child(2){transform:translate(4px,-4px) rotate(45deg)}
+.tel[data-v=c].ouvert .bouton i:nth-child(3){transform:translate(-4px,4px) rotate(45deg)}
+.tel[data-v=c].ouvert .bouton i:nth-child(4){transform:translate(4px,4px) rotate(45deg)}
+
+/* Contenus communs */
+.entree{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;font:600 25px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;border-bottom:1px solid var(--filet);text-align:left}
+.entree::after{content:'';width:9px;height:9px;border-right:2px solid var(--em2);border-bottom:2px solid var(--em2);transform:rotate(-45deg);margin-right:6px;transition:transform .3s}
+.groupe.ouvert>.entree::after{transform:rotate(45deg)}
+.entree.simple::after{display:none}
+.sous{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:hidden;max-height:0;transition:max-height .45s cubic-bezier(.2,.8,.2,1),padding .3s}
+.groupe.ouvert .sous{max-height:420px;padding:10px 0 14px}
+.sous a{display:flex;align-items:center;min-height:46px;padding:8px 12px;border-radius:12px;font-size:14px;color:#d6e6de;background:rgba(19,42,36,.85);box-shadow:inset 0 0 0 1px var(--filet)}
+.pied{display:grid;gap:6px;justify-items:center;margin-top:auto;padding-top:18px}
+.appel{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:12px;font-weight:600;color:#04140f;background:linear-gradient(180deg,#6ff0b4,#1fbf88);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 26px -12px rgba(16,185,129,.8)}
+.langue{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--doux)}
+.drapeau{width:14px;height:14px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' fill='%23123a87'/%3E%3Cpath d='M0 0L30 30M30 0L0 30' stroke='%23f4f4f4' stroke-width='6'/%3E%3Cpath d='M0 0L30 30M30 0L0 30' stroke='%23c8202f' stroke-width='2'/%3E%3Cpath d='M15 0V30M0 15H30' stroke='%23f4f4f4' stroke-width='10'/%3E%3Cpath d='M15 0V30M0 15H30' stroke='%23c8202f' stroke-width='6'/%3E%3C/svg%3E") center/cover;opacity:.75}
+
+.tel:not([data-v=a]) .mA,.tel:not([data-v=b]) .mB,.tel:not([data-v=c]) .mC{display:none}
+/* A : la capsule de verre s'étire jusqu'en bas et devient le menu */
+.mA{position:absolute;z-index:5;inset:12px 10px 12px;border-radius:22px;display:flex;flex-direction:column;padding:78px 20px 16px;background:linear-gradient(180deg,rgba(12,30,25,.74),rgba(4,10,8,.86));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(167,243,208,.12);clip-path:inset(0 0 calc(100% - 58px) 0 round 18px);opacity:0;transition:clip-path .6s cubic-bezier(.2,.8,.2,1),opacity .2s .4s;overflow-y:auto;pointer-events:none}
+.tel.ouvert .mA{clip-path:inset(0 0 0 0 round 22px);opacity:1;transition:clip-path .6s cubic-bezier(.2,.8,.2,1),opacity .1s;pointer-events:auto}
+/* B : rideau sombre plein écran, tout est déplié d'un coup */
+.mB{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;padding:96px 24px 20px;background:radial-gradient(90% 40% at 100% 0%,rgba(16,185,129,.22),transparent 65%),#040a08;transform:translateY(-101%);transition:transform .65s cubic-bezier(.7,0,.2,1);overflow-y:auto}
+.tel.ouvert .mB{transform:none}
+.mB .bloc{padding:6px 0 14px;border-bottom:1px solid var(--filet)}
+.mB .titre{font:600 30px/1.15 'Inter Tight',sans-serif;letter-spacing:-.025em;display:block;padding:6px 0}
+.mB .puces{display:flex;flex-wrap:wrap;gap:6px}
+.mB .puces a{font-size:13px;padding:7px 11px;border-radius:999px;color:#c9d9d2;box-shadow:inset 0 0 0 1px var(--filet)}
+/* C : feuille qui monte du bas, à portée du pouce, nom gardé dans la barre */
+.voile{position:absolute;z-index:4;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .4s}
+.tel[data-v=c].ouvert .voile{opacity:1;pointer-events:auto}
+.mC{position:absolute;z-index:7;left:0;right:0;bottom:0;height:72%;display:flex;flex-direction:column;padding:10px 18px 18px;border-radius:28px 28px 0 0;background:linear-gradient(180deg,#10211c,#060d0b);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 -20px 50px -20px #000;transform:translateY(102%);transition:transform .55s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.tel.ouvert .mC{transform:none}
+.poignee{width:40px;height:5px;border-radius:5px;background:rgba(143,165,156,.4);margin:0 auto 14px}
+.vues{position:relative;flex:1;overflow:hidden}
+.vue{position:absolute;inset:0;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+.vue.detail{transform:translateX(105%)}
+.mC.sous-ouvert .vue.accueil{transform:translateX(-105%)}
+.mC.sous-ouvert .vue.detail{transform:none}
+.tuiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tuile{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:96px;padding:14px;border-radius:18px;text-align:left;font:600 19px/1.1 'Inter Tight',sans-serif;background:linear-gradient(160deg,rgba(52,211,153,.22),rgba(10,24,20,.95));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(167,243,208,.14)}
+.tuile span{font:500 12px/1.3 Inter,sans-serif;color:var(--doux);margin-top:4px}
+.tuile.large{grid-column:span 2;min-height:62px;flex-direction:row;justify-content:space-between;align-items:center}
+.retour{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--em2);margin-bottom:6px}
+.detail h4{font:600 26px/1.1 'Inter Tight',sans-serif;margin:0 0 12px}
+.detail .sous{max-height:none;padding:0}
+
+@media (max-width:860px){.banc{grid-template-columns:minmax(0,1fr)}.tel{margin:0 auto}}
+@media (max-width:460px){.banc{padding:16px}.tel{width:100%;height:calc(100svh - 32px);min-height:640px;border-radius:30px;box-shadow:0 0 0 1px #1d2d27}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="banc">
+  <section>
+    <h1>Menu téléphone</h1>
+    <p class="chapeau">Trois variantes du bouton et du menu, à ouvrir au doigt dans l'écran. Le site n'est pas touché.</p>
+    <div class="choix" role="group" aria-label="Variante">
+      <button type="button" data-v="a" aria-pressed="true">A · Verre</button>
+      <button type="button" data-v="b" aria-pressed="false">B · Rideau</button>
+      <button type="button" data-v="c" aria-pressed="false">C · Feuille</button>
+    </div>
+    <div class="fiche" id="fiche"></div>
+    <p class="astuce">Sur téléphone, l'écran d'essai est en dessous : touche le bouton en haut à droite.</p>
+  </section>
+
+  <div class="tel" id="tel" data-v="a">
+    <div class="page" aria-hidden="true">
+      <small>Infrastructure IA</small>
+      <h3>Vos systèmes. <span>Sous stéroïdes.</span></h3>
+      <p>Des modules branchés sur votre ERP. Des jours de travail, en quelques secondes.</p>
+      <div class="cartes"><div></div><div></div><div></div><div></div></div>
+    </div>
+    <div class="barre">
+      <span class="nom">Kaalytics</span>
+      <span class="etiquette">Menu</span>
+      <button type="button" class="bouton" id="bouton" aria-expanded="false" aria-label="Ouvrir le menu"><span class="mot">Menu</span><span class="traits"><i></i><i></i><i></i><i></i></span></button>
+    </div>
+    <div class="voile" id="voile"></div>
+    <nav class="mA" aria-label="Menu A"></nav>
+    <nav class="mB" aria-label="Menu B"></nav>
+    <nav class="mC" aria-label="Menu C"></nav>
+  </div>
+</main>
+<script>
+{
+const MENU = [
+  { nom: 'Modules', resume: 'Ventes, finance, flotte', liens: ['Sales Intelligence', 'Marketing Automation', 'Financial Operations', 'Supply Chain', 'FleetOps', 'ERP Connect', 'Digital Platform', 'AI Engine'] },
+  { nom: 'Industries', resume: 'BTP, mines, transport', liens: ['BTP & Construction', 'Mines & Carrières', 'Transport & Logistique', 'Distribution & Négoce', 'Industrie & Production', "Location d'équipements"] },
+  { nom: 'Ressources', resume: 'Blog, guides, tarifs', liens: ['Réalisations', 'Blog', 'Guides', 'FAQ', 'Tarifs', 'Portail client'] },
+  { nom: 'Méthode', resume: 'Audit, configuration, lancement' },
+  { nom: 'À propos', resume: 'Équipe et zones', large: true }
+];
+const FICHES = {
+  a: ['Verre', [['Bouton', 'deux traits fins dans une pastille de verre, qui se croisent en X'], ['Ouverture', "la capsule de la barre s'étire vers le bas et devient le menu, le site reste visible flouté derrière"], ['Nom', 'remplacé par « Menu » pendant que le menu est ouvert'], ['Sous-menus', 'dépliés sur place, en tuiles']]],
+  b: ['Rideau', [['Bouton', 'pastille « Menu » avec deux traits, qui devient « Fermer »'], ['Ouverture', "un rideau sombre descend sur tout l'écran"], ['Nom', 'remplacé par « Menu »'], ['Sous-menus', 'tout est visible d\'un coup, en petites étiquettes sous chaque section']]],
+  c: ['Feuille', [['Bouton', 'quatre petites briques qui pivotent en croix (rappel du futur symbole)'], ['Ouverture', 'une feuille monte du bas, à portée du pouce ; le haut du site reste en place'], ['Nom', 'gardé dans la barre, rien ne bouge en haut'], ['Sous-menus', 'une tuile par section, la liste glisse à la place']]]
+};
+const tel = document.getElementById('tel');
+const bouton = document.getElementById('bouton');
+const mot = bouton.querySelector('.mot');
+const liens = (l) => l.map((t) => `<a href="#" onclick="return false">${t}</a>`).join('');
+const pied = '<div class="pied"><a class="appel" href="#" onclick="return false">Parler à un expert</a><a class="langue" href="#" onclick="return false"><span class="drapeau"></span>English</a></div>';
+
+document.querySelector('.mA').innerHTML = MENU.map((m) => m.liens
+  ? `<div class="groupe"><button type="button" class="entree">${m.nom}</button><div class="sous">${liens(m.liens)}</div></div>`
+  : `<a class="entree simple" href="#" onclick="return false">${m.nom}</a>`).join('') + pied;
+document.querySelector('.mB').innerHTML = MENU.map((m) => `<div class="bloc"><a class="titre" href="#" onclick="return false">${m.nom}</a>${m.liens ? `<div class="puces">${liens(m.liens)}</div>` : ''}</div>`).join('') + pied;
+document.querySelector('.mC').innerHTML = '<div class="poignee"></div><div class="vues"><div class="vue accueil"><div class="tuiles">'
+  + MENU.map((m, i) => m.liens
+    ? `<button type="button" class="tuile" data-i="${i}">${m.nom}<span>${m.resume}</span></button>`
+    : `<a class="tuile${m.large ? ' large' : ''}" href="#" onclick="return false">${m.nom}<span>${m.resume}</span></a>`).join('')
+  + `</div>${pied}</div><div class="vue detail"></div></div>`;
+
+const fermer = () => { tel.classList.remove('ouvert'); bouton.setAttribute('aria-expanded', 'false'); bouton.setAttribute('aria-label', 'Ouvrir le menu'); mot.textContent = 'Menu'; document.querySelector('.mC').classList.remove('sous-ouvert'); };
+const ouvrir = () => { tel.classList.add('ouvert'); bouton.setAttribute('aria-expanded', 'true'); bouton.setAttribute('aria-label', 'Fermer le menu'); mot.textContent = 'Fermer'; };
+bouton.addEventListener('click', () => tel.classList.contains('ouvert') ? fermer() : ouvrir());
+document.getElementById('voile').addEventListener('click', fermer);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermer(); });
+
+document.querySelector('.mA').addEventListener('click', (e) => {
+  const entree = e.target.closest('.groupe > .entree');
+  if (!entree) return;
+  const groupe = entree.parentElement;
+  const etait = groupe.classList.contains('ouvert');
+  document.querySelectorAll('.mA .groupe').forEach((g) => g.classList.remove('ouvert'));
+  if (!etait) groupe.classList.add('ouvert');
+});
+const mC = document.querySelector('.mC');
+mC.addEventListener('click', (e) => {
+  const tuile = e.target.closest('.tuile[data-i]');
+  if (tuile) {
+    const m = MENU[Number(tuile.dataset.i)];
+    mC.querySelector('.detail').innerHTML = `<button type="button" class="retour">‹ Retour</button><h4>${m.nom}</h4><div class="sous">${liens(m.liens)}</div>`;
+    mC.classList.add('sous-ouvert');
+  }
+  if (e.target.closest('.retour')) mC.classList.remove('sous-ouvert');
+});
+
+const montrer = (v) => {
+  fermer();
+  tel.dataset.v = v;
+  document.querySelectorAll('.choix button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  const [titre, lignes] = FICHES[v];
+  document.getElementById('fiche').innerHTML = `<h2>${titre}</h2><ul>${lignes.map(([k, t]) => `<li><b>${k}</b> : ${t}</li>`).join('')}</ul>`;
+  bouton.querySelector('.mot').style.display = v === 'b' ? '' : 'none';
+};
+document.querySelectorAll('.choix button').forEach((b) => b.addEventListener('click', () => montrer(b.dataset.v)));
+montrer('a');
+}
+</script>
+</body>
+</html>

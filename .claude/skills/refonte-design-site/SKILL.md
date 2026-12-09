@@ -47,6 +47,8 @@ Aperçu : https://kaalytics-git-refonte-maquette-accueil-mamoun2025s-projects.ve
 - Gabarits `components/navbar/navbar(.en).html` ; chargeur `navbar-loader.js` (panneau du téléphone, langue) ;
   défilement `assets/js/theme/navigation.js` (seul maître de l'état : `navbar--capsule`, `navbar--loin`, reflet) ;
   menus déroulants `assets/js/theme/menus-barre.js` (classe `is-ouvert`, aucun survol en CSS).
+- Téléphone (sous 460 px) : menu en feuille qui monte du bas (variante C choisie par Mamoun le 09/12, banc d'essai
+  `docs/design/menu/`), tuiles et listes qui glissent (`assets/js/theme/menu-feuille.js`), bouton aux quatre briques.
 - Styles : `theme/navigation.css` (barre, verre), `navigation-panneau.css` (téléphone), `contact-flottant.css`, `menus.css`.
 - Seuils (Mamoun, 09/12 : sections en haut le plus longtemps possible) : 740+ nom, liens, langue ; 600-739 nom et liens ;
   460-599 liens seuls centrés ; sous 460 nom et menu. Mesurés en français (liens 358 px à 0,84 rem, nom 110, langue 52).
