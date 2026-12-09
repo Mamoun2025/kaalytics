@@ -1,8 +1,10 @@
 """Visuel d'en-tête de chaque page : une image du Studio (étalonnée émeraude) fondue derrière le titre.
 
 Usage : python3 -m scripts.design.visuels [--sources DIR]
-- --sources : dossier des images étalonnées (`studio etalonner --marque kaalytics`) ; exportées en WebP 1600 px
-  dans assets/images/visuels/. Sans --sources, seules les pages sont mises à jour.
+- --sources : dossier des images étalonnées (`studio etalonner --marque kaalytics`) ; exportées en WebP pleine définition
+  (largeur de la source) et en 1280 et 1920 px (webp_hd.py : qualité 94, sharp_yuv), dans assets/images/visuels/ ; chaque écran choisit sa taille
+  (srcset). Sans --sources, seules les pages sont mises à jour. Sources gardées : ~/VI.Studio/projets/20261209-hd-kaalytics.
+- HD (Mamoun, 09/12/2026 : « HD partout, Ultra HD même ») : avant, export 1600 px qualité 70, flou agrandi x1,2 à x1,8.
 - Le visuel est inséré en premier enfant du premier bloc d'en-tête de la page. Idempotent.
 """
 from __future__ import annotations
@@ -60,9 +62,29 @@ def visuel_de(page: str) -> str | None:
     return PAR_PAGE.get(chemin)
 
 
+TAILLES = (1280, 1920)
+VERSION = "hd2"  # /assets est en cache un an (vercel.json) : à changer à chaque réexport
+_DIMENSIONS: dict[str, tuple[int, int]] = {}
+
+
+def dimensions(cle: str) -> tuple[int, int]:
+    """Largeur et hauteur du fichier pleine définition (lues une fois)."""
+    if cle not in _DIMENSIONS:
+        from PIL import Image
+
+        with Image.open(RACINE / DOSSIER / f"{cle}.webp") as image:
+            _DIMENSIONS[cle] = image.size
+    return _DIMENSIONS[cle]
+
+
 def bloc(cle: str) -> str:
-    return (f'<div class="visuel-page" aria-hidden="true"><img src="/{DOSSIER}/{cle}.webp" alt="" '
-            'width="1600" height="900" fetchpriority="high" decoding="async"></div>')
+    largeur, hauteur = dimensions(cle)
+    jeu = ", ".join([f"/{DOSSIER}/{cle}-{t}.webp?v={VERSION} {t}w" for t in TAILLES if t < largeur]
+                    + [f"/{DOSSIER}/{cle}.webp?v={VERSION} {largeur}w"])
+    # Téléphone : l'en-tête est plus haut que large, l'image couvre par la hauteur (2 à 4 largeurs d'écran)
+    return (f'<div class="visuel-page" aria-hidden="true"><img src="/{DOSSIER}/{cle}.webp?v={VERSION}" srcset="{jeu}" '
+            f'sizes="(max-width: 700px) 250vw, 100vw" alt="" width="{largeur}" height="{hauteur}" '
+            'fetchpriority="high" decoding="async"></div>')
 
 
 def inserer(html: str, cle: str | None) -> str:
@@ -81,17 +103,19 @@ def inserer(html: str, cle: str | None) -> str:
 
 
 def exporter(sources: Path) -> int:
-    from PIL import Image
+    from scripts.design.webp_hd import exporter as webp, largeur_de
 
     cible = RACINE / DOSSIER
-    cible.mkdir(parents=True, exist_ok=True)
     nombre = 0
     for cle in sorted(set(PAR_PAGE.values())):
         source = sources / f"{cle}-kaalytics.jpg"
-        with Image.open(source) as image:
-            image = image.convert("RGB")
-            image.thumbnail((1600, 1600))
-            image.save(cible / f"{cle}.webp", quality=70, method=6)
+        if not source.exists():
+            print(f"source absente, visuel gardé tel quel : {cle}")
+            continue
+        webp(source, cible / f"{cle}.webp")
+        for taille in TAILLES:
+            if taille < largeur_de(source):
+                webp(source, cible / f"{cle}-{taille}.webp", taille)
         nombre += 1
     return nombre
 

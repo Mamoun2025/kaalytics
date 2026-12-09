@@ -41,7 +41,7 @@ body::after {
     content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background:
         linear-gradient(90deg, rgba(4, 10, 8, 0) 0%, rgba(4, 10, 8, 0.72) 24%, rgba(4, 10, 8, 0.72) 76%, rgba(4, 10, 8, 0) 100%),
-        url('/assets/images/accueil/fonds/pk-nappe.webp?v=2') center bottom / cover no-repeat;
+        url('/assets/images/accueil/fonds/pk-nappe.webp?v=hd1') center bottom / cover no-repeat;
     opacity: 0.45;
 }
 body:has(.accueil)::after { display: none; }
