@@ -1,0 +1,27 @@
+/**
+ * Index du blog : cartes à miniature (Mamoun, 10/12/2026 : « miniatures pour la section du site qui est vide »).
+ * Miniature 16:9 en tête de carte, date en pastille sur l'image, texte dessous. Zoom léger au survol, transform seulement.
+ */
+.blog .blog-card { display: flex; flex-direction: column; padding: 0 0 22px; overflow: hidden; isolation: isolate; }
+.blog .blog-card > :not(.blog-card__vignette):not(.blog-card__date) { margin-inline: 22px; }
+.blog .blog-card__vignette {
+    position: relative; display: block; aspect-ratio: 16 / 9; margin: 0 0 18px; overflow: hidden;
+    background: radial-gradient(90% 80% at 70% 20%, rgba(16, 185, 129, 0.28), transparent 70%), #08130f;
+}
+.blog .blog-card__vignette::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(4, 10, 8, 0) 55%, rgba(4, 10, 8, 0.55) 100%);
+}
+.blog .blog-card__vignette img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.blog .blog-card:hover .blog-card__vignette img { transform: scale(1.04); }
+.blog .blog-card__date {
+    top: 12px; right: 12px; z-index: 1; padding: 5px 10px; border-radius: 999px;
+    color: #d6e6de; background: rgba(4, 10, 8, 0.72); box-shadow: inset 0 0 0 1px rgba(167, 243, 208, 0.18);
+}
+.blog .blog-card__meta { margin-top: auto; }
+.blog .blog-card[hidden] { display: none; }
+.blog .blog__vide { grid-column: 1 / -1; text-align: center; color: #8fa59c; padding: 32px 0; }
+@media (prefers-reduced-motion: reduce) { .blog .blog-card__vignette img { transition: none; } }

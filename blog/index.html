@@ -372,6 +372,7 @@
     <script defer src="/assets/js/theme/navigation.js?v=3"></script>
     <script defer src="/assets/js/theme/menus-barre.js?v=1"></script>
     <script defer src="/assets/js/theme/menu-feuille.js?v=1"></script>
+    <link rel="stylesheet" href="/assets/css/sections/blog-cartes.css?v=1">
 </head>
 <body>
     <!-- Navbar Modulaire -->
@@ -397,77 +398,188 @@
         <div class="blog__container">
             <!-- Filters -->
             <div class="blog__filters">
-                <button class="filter-btn filter-btn--active">Tous</button>
-                <button class="filter-btn">IA & Machine Learning</button>
-                <button class="filter-btn">Transformation Digitale</button>
-                <button class="filter-btn">Cas Clients</button>
-                <button class="filter-btn">Actualités</button>
+                <button class="filter-btn filter-btn--active" data-filtre="">Tous</button>
+                <button class="filter-btn" data-filtre="ai">IA & Machine Learning</button>
+                <button class="filter-btn" data-filtre="digital">Transformation Digitale</button>
+                <button class="filter-btn" data-filtre="cases">Cas Clients</button>
+                <button class="filter-btn" data-filtre="news">Actualités</button>
             </div>
 
             <!-- Blog Grid -->
             <div class="blog__grid">
-                <a href="reduire-couts-flotte-ia" class="blog-card" data-category="ai">
-                    <span class="blog-card__date">15 Jan 2026</span>
-                    <div class="blog-card__icon blog-card__icon--emerald">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <a href="facturation-electronique-erp" class="blog-card" data-category="digital">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">12 août 2026</span>
+                    <h3 class="blog-card__title">Facturation électronique : quel ERP choisir pour être conforme</h3>
+                    <p class="blog-card__desc">Calendrier réel, obligations légales et solutions pour mettre votre ERP en conformité facturation électronique dès 2026.</p>
+                    <div class="blog-card__meta">
+                        <span class="blog-card__tag">Transformation Digitale</span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
                     </div>
-                    <h3 class="blog-card__title">Comment réduire les coûts de flotte avec l'IA</h3>
-                    <p class="blog-card__desc">Maintenance prédictive, optimisation carburant, analyse des données : comment l'IA permet de réduire concrètement les coûts de gestion de flotte.</p>
+                </a>
+
+                <a href="erp-maroc-comparatif" class="blog-card" data-category="digital">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">12 août 2026</span>
+                    <h3 class="blog-card__title">ERP au Maroc : comparatif Odoo, SAP, Sage et Cegid en 2026</h3>
+                    <p class="blog-card__desc">Comparatif complet des ERP au Maroc : prix réels, fonctionnalités, avantages et faiblesses de chaque solution.</p>
+                    <div class="blog-card__meta">
+                        <span class="blog-card__tag">Transformation Digitale</span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+                </a>
+
+                <a href="deployer-ia-entreprise" class="blog-card" data-category="ai">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">12 août 2026</span>
+                    <h3 class="blog-card__title">Déployer l&#x27;IA en entreprise : par où commencer</h3>
+                    <p class="blog-card__desc">Guide structuré en 6 étapes pour passer du test IA à la production. Cas d&#x27;usage rentables et pièges courants.</p>
                     <div class="blog-card__meta">
                         <span class="blog-card__tag">IA</span>
-                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+                </a>
+
+                <a href="connecteurs-cegid-sage-sap" class="blog-card" data-category="digital">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">12 août 2026</span>
+                    <h3 class="blog-card__title">Cegid, Sage, SAP : ce qu&#x27;on peut brancher dessus sans y toucher</h3>
+                    <p class="blog-card__desc">Guide technique : comment connecter un module d&#x27;analyse en lecture seule. Sécurité, API et délais réalistes.</p>
+                    <div class="blog-card__meta">
+                        <span class="blog-card__tag">Transformation Digitale</span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+                </a>
+
+                <a href="odoo-pme-bon-choix" class="blog-card" data-category="digital">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">12 août 2026</span>
+                    <h3 class="blog-card__title">Odoo pour une PME : dans quels cas c&#x27;est le bon choix</h3>
+                    <p class="blog-card__desc">Odoo convient-il vraiment à votre PME ? Comparaison avec Sage et Cegid, coûts réels, limites, et checklist de décision.</p>
+                    <div class="blog-card__meta">
+                        <span class="blog-card__tag">Transformation Digitale</span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+                </a>
+
+                <a href="cout-projet-ia-pme" class="blog-card" data-category="ai">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">12 août 2026</span>
+                    <h3 class="blog-card__title">Combien coûte vraiment un projet IA en PME</h3>
+                    <p class="blog-card__desc">Budget réel pour implémenter l&#x27;IA en PME : coûts cachés, préparation des données, intégration et ROI mesurable.</p>
+                    <div class="blog-card__meta">
+                        <span class="blog-card__tag">IA</span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+                </a>
+
+                <a href="securite-donnees-ia-entreprise" class="blog-card" data-category="ai">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">12 août 2026</span>
+                    <h3 class="blog-card__title">IA et données d&#x27;entreprise : où vont vos données, vraiment</h3>
+                    <p class="blog-card__desc">Sécurité données IA en entreprise : RGPD, confidentialité, transferts USA, et obligations contractuelles que vous devez connaître.</p>
+                    <div class="blog-card__meta">
+                        <span class="blog-card__tag">IA</span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+                </a>
+
+                <a href="tableau-de-bord-erp" class="blog-card" data-category="digital">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">12 août 2026</span>
+                    <h3 class="blog-card__title">Connecter son ERP à un tableau de bord temps réel</h3>
+                    <p class="blog-card__desc">Comment connecter votre ERP à un tableau de bord temps réel. Guide pratique, cas concrets et indicateurs essentiels pour piloter votre activité.</p>
+                    <div class="blog-card__meta">
+                        <span class="blog-card__tag">Transformation Digitale</span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+                </a>
+
+                <a href="premier-erp-pme" class="blog-card" data-category="digital">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">12 août 2026</span>
+                    <h3 class="blog-card__title">Faut-il un ERP quand on n&#x27;en a jamais eu</h3>
+                    <p class="blog-card__desc">À partir de quelle taille faut-il passer à un ERP ? Ce qu&#x27;on perd à rester sur Excel, ce que coûte vraiment un premier déploiement.</p>
+                    <div class="blog-card__meta">
+                        <span class="blog-card__tag">Transformation Digitale</span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+                </a>
+
+                <a href="erreurs-migration-erp" class="blog-card" data-category="digital">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">12 août 2026</span>
+                    <h3 class="blog-card__title">Migration ERP : les sept erreurs qui font déraper le budget</h3>
+                    <p class="blog-card__desc">Pourquoi 60 % des migrations ERP dépassent le budget initial. Les sept erreurs et comment les éviter en PME.</p>
+                    <div class="blog-card__meta">
+                        <span class="blog-card__tag">Transformation Digitale</span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+                </a>
+
+                <a href="automatiser-relances-clients" class="blog-card" data-category="ai">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">12 août 2026</span>
+                    <h3 class="blog-card__title">Automatiser les relances clients pour gagner en trésorerie</h3>
+                    <p class="blog-card__desc">Comment automatiser les relances clients pour réduire le DSO, gagner en trésorerie et éviter les impayés. Guide pratique avec cas concrets.</p>
+                    <div class="blog-card__meta">
+                        <span class="blog-card__tag">IA</span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+                </a>
+
+                <a href="reduire-couts-flotte-ia" class="blog-card" data-category="ai">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">15 janv. 2026</span>
+                    <h3 class="blog-card__title">Comment réduire les coûts de flotte avec l&#x27;IA</h3>
+                    <p class="blog-card__desc">Découvrez comment l&#x27;IA permet de réduire les coûts de gestion de flotte. Maintenance prédictive, optimisation carburant, analyse des données.</p>
+                    <div class="blog-card__meta">
+                        <span class="blog-card__tag">IA</span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
                     </div>
                 </a>
 
                 <a href="gps-tracking-erreurs" class="blog-card" data-category="digital">
-                    <span class="blog-card__date">8 Jan 2026</span>
-                    <div class="blog-card__icon blog-card__icon--emerald">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    </div>
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">8 janv. 2026</span>
                     <h3 class="blog-card__title">GPS Tracking : 5 erreurs à éviter</h3>
-                    <p class="blog-card__desc">Les 5 erreurs les plus courantes lors du déploiement d'une solution GPS tracking pour flotte de véhicules et comment les éviter.</p>
+                    <p class="blog-card__desc">Les 5 erreurs les plus courantes lors du déploiement d&#x27;une solution GPS tracking pour flotte de véhicules et comment les éviter.</p>
                     <div class="blog-card__meta">
                         <span class="blog-card__tag">Transformation Digitale</span>
-                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
                     </div>
                 </a>
 
                 <a href="digitalisation-flotte-btp" class="blog-card" data-category="digital">
-                    <span class="blog-card__date">5 Jan 2026</span>
-                    <div class="blog-card__icon blog-card__icon--emerald">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M5 20V8l7-4 7 4v12"/><path d="M9 20v-6h6v6"/></svg>
-                    </div>
-                    <h3 class="blog-card__title">Digitaliser la gestion de flotte BTP en 2026</h3>
-                    <p class="blog-card__desc">Guide pratique pour digitaliser la gestion de votre flotte BTP : étapes, outils et retours d'expérience du terrain.</p>
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">5 janv. 2026</span>
+                    <h3 class="blog-card__title">Digitalisation flotte BTP en 2026</h3>
+                    <p class="blog-card__desc">Comment digitaliser la gestion de votre flotte BTP en 2026. Guide pratique avec étapes, outils et retours d&#x27;expérience.</p>
                     <div class="blog-card__meta">
                         <span class="blog-card__tag">Transformation Digitale</span>
-                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                    </div>
-                </a>
-
-                <a href="maintenance-predictive-guide" class="blog-card" data-category="ai">
-                    <span class="blog-card__date">Janv. 2026</span>
-                    <div class="blog-card__icon blog-card__icon--emerald">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-                    </div>
-                    <h3 class="blog-card__title">Maintenance prédictive : le guide complet</h3>
-                    <p class="blog-card__desc">Principes, technologies, mise en oeuvre et bénéfices de la maintenance prédictive appliquée aux flottes de véhicules.</p>
-                    <div class="blog-card__meta">
-                        <span class="blog-card__tag">IA</span>
-                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
                     </div>
                 </a>
 
                 <a href="roi-gestion-flotte" class="blog-card" data-category="news">
-                    <span class="blog-card__date">2 Jan 2026</span>
-                    <div class="blog-card__icon blog-card__icon--emerald">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-                    </div>
-                    <h3 class="blog-card__title">ROI d'une solution de gestion de flotte</h3>
-                    <p class="blog-card__desc">Méthodologie pour calculer le ROI d'une solution de gestion de flotte : indicateurs clés et exemples concrets du marché marocain.</p>
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">2 janv. 2026</span>
+                    <h3 class="blog-card__title">ROI d&#x27;une solution de gestion de flotte</h3>
+                    <p class="blog-card__desc">Comment calculer le ROI d&#x27;une solution de gestion de flotte. Méthodologie, indicateurs clés et exemples concrets.</p>
                     <div class="blog-card__meta">
                         <span class="blog-card__tag">Actualités</span>
-                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+                </a>
+
+                <a href="maintenance-predictive-guide" class="blog-card" data-category="ai">
+                    <span class="blog-card__vignette blog-card__vignette--vide" aria-hidden="true"></span>
+                    <span class="blog-card__date">1 janv. 2026</span>
+                    <h3 class="blog-card__title">Maintenance prédictive : le guide complet</h3>
+                    <p class="blog-card__desc">Guide complet de la maintenance prédictive pour flottes de véhicules. Principes, technologies, mise en œuvre et bénéfices.</p>
+                    <div class="blog-card__meta">
+                        <span class="blog-card__tag">IA</span>
+                        <span class="blog-card__read">Lire <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
                     </div>
                 </a>
             </div>
@@ -488,5 +600,6 @@
     <!-- Scripts -->
     <!-- Navbar Modulaire -->
     <script src="../components/navbar/navbar-loader.js?v=20261209c"></script>
+    <script defer src="/assets/js/sections/blog-filtres.js?v=1"></script>
 </body>
 </html>
