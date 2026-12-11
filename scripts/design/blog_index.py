@@ -10,6 +10,7 @@ Usage : python3 -m scripts.design.blog_index [--miniatures DIR]
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import re
 from datetime import date
@@ -19,7 +20,6 @@ from scripts.design.tour import RACINE
 from scripts.design.webp_hd import exporter
 
 DOSSIER = RACINE / "assets/images/blog"
-VERSION = "1"  # /assets est en cache un an : à changer à chaque réexport
 TAILLES = (640, 1280)
 RUBRIQUES = {
     "reduire-couts-flotte-ia": "ai", "maintenance-predictive-guide": "ai", "automatiser-relances-clients": "ai",
@@ -65,6 +65,15 @@ def jolie_date(jour: date, langue: str) -> str:
     return f"{jour.day} {mois} {jour.year}" if langue == "fr" else f"{mois} {jour.day}, {jour.year}"
 
 
+def empreinte(cle: str) -> str:
+    """Version de cache tirée du contenu des trois fichiers : /assets est en cache un an, une image refaite change
+    d'adresse seule (leçon du 11/12/2026 : numéro commun à changer à la main, toutes les images retéléchargées)."""
+    calcul = hashlib.sha256()
+    for nom in (f"{cle}.webp", *(f"{cle}-{t}.webp" for t in TAILLES)):
+        calcul.update((DOSSIER / nom).read_bytes())
+    return calcul.hexdigest()[:10]
+
+
 def vignette(cle: str) -> str:
     plein = DOSSIER / f"{cle}.webp"
     if not plein.exists():
@@ -73,9 +82,9 @@ def vignette(cle: str) -> str:
 
     with Image.open(plein) as image:
         largeur, hauteur = image.size
-    base = f"/assets/images/blog/{cle}"
-    jeu = ", ".join([f"{base}-{t}.webp?v={VERSION} {t}w" for t in TAILLES] + [f"{base}.webp?v={VERSION} {largeur}w"])
-    return (f'<span class="blog-card__vignette"><img src="{base}-1280.webp?v={VERSION}" srcset="{jeu}" '
+    base, version = f"/assets/images/blog/{cle}", empreinte(cle)
+    jeu = ", ".join([f"{base}-{t}.webp?v={version} {t}w" for t in TAILLES] + [f"{base}.webp?v={version} {largeur}w"])
+    return (f'<span class="blog-card__vignette"><img src="{base}-1280.webp?v={version}" srcset="{jeu}" '
             'sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 380px" alt="" '
             f'width="{largeur}" height="{hauteur}" loading="lazy" decoding="async"></span>')
 

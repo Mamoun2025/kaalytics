@@ -75,3 +75,12 @@ pages, v9 et v7 dans le script) : le lancer rétrograde alors des feuilles. Avan
 - Ultra HD (x2 par IA, film 3840) : commande au Studio, `~/VI.Studio/projets/20261209-hd-kaalytics/COMMANDE-ultra-hd.md`.
 - Contrôle en ligne : seulement après avoir vu la nouvelle version servie (attendre un marqueur, ex. le nouveau `?v=`,
   dans la page), dans la même chaîne `&&` que la publication ; sinon on contrôle l'ancienne production (F013, 09/12).
+
+## Miniatures du blog (11/12/2026, 25 min de la livraison à la production)
+
+1. Studio : PNG 16:9 étalonnés, nommés `<slug de l'article>.png`, dans un dossier `livraison/`.
+2. `lourd python3 -m scripts.design.blog_index --miniatures <dossier>` : export 2560/1280/640 et reconstruction des
+   index FR/EN. Pour un réexport, passer d'abord `VERSION` à la valeur suivante dans `blog_index.py` (cache d'un an).
+3. Netteté : ne jamais lire `naturalWidth` d'une image à srcset (corrigée de la densité). Utiliser `nettete.py`, ou
+   largeur du fichier `currentSrc` ÷ (largeur affichée × devicePixelRatio).
+4. `versions_cache.py`, pytest, branche → préversion (`controle`), puis main → production (`controle` FR et EN).
